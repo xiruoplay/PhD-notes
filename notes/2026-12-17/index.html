@@ -91,6 +91,14 @@ const DATA = {
     ],
     "lines": [
       [
+        "Where I am: I'm in Shanghai at the moment. I plan to come back to Bristol in January, once the university reopens.",
+        "现在在哪：我现在在上海，打算 1 月学校开放后回布里斯托。"
+      ],
+      [
+        "Sydney: the flights were really long and I'm quite tired, but the Sydney summer was worth it: lots of sunshine, and no rain.",
+        "悉尼怎么样：飞了太久，很累，但悉尼的夏天很值得，阳光很充足，也不下雨。"
+      ],
+      [
         "Last time we talked about whether there is really a \"burden\" for ADHD players. I was thinking it may be more about letting players play the way they want, like controlling their own focus, or deciding when to stop.",
         "上次我们讨论了 ADHD 玩家是不是真的有\"负担\"。我在想，也许更重要的是让玩家按自己想要的方式玩，比如掌控自己的专注，或者自己决定什么时候停。"
       ],
@@ -472,7 +480,7 @@ const DATA = {
 
 const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 // Bold the "My take:" / "For me:" / "Limit(s):" style lead-in on both sides
-const lead = s => esc(s).replace(/^(What it studies:|研究什么：|Our project:|我们的项目：|How it works:|怎么运作：|Example:|例子：|What you do:|玩家做什么：|The AI part:|AI 的部分：|The conference:|会场感受：|Give Me a Hand|Two more:|另外两个：|People:|遇到的人：|What it means to me:|对我的意义：|What it is:|这是什么：|One Kiss:|One Kiss：|New step:|新的一步：|Possible question:|可能的研究问题：|Method:|方法：|Built vs planned:|已实现和设想：|To show:|要展示的：|DIS:|DIS：|My take:|For me:|Also:|Limits?:|Question:|Aims:|Their argument:|Their ideas:|Two principles:|Two groups:|Study 1:|我的理解：|对我：|另外：|局限：|问题：|目的：|他们的观点：|两条原则：|两组：|研究一：)/, '<span class="tag">$1</span>');
+const lead = s => esc(s).replace(/^(What it studies:|研究什么：|Our project:|我们的项目：|How it works:|怎么运作：|Example:|例子：|What you do:|玩家做什么：|The AI part:|AI 的部分：|The conference:|会场感受：|Give Me a Hand|Two more:|另外两个：|People:|遇到的人：|What it means to me:|对我的意义：|Where I am:|现在在哪：|Sydney:|悉尼怎么样：|What it is:|这是什么：|One Kiss:|One Kiss：|New step:|新的一步：|Possible question:|可能的研究问题：|Method:|方法：|Built vs planned:|已实现和设想：|To show:|要展示的：|DIS:|DIS：|My take:|For me:|Also:|Limits?:|Question:|Aims:|Their argument:|Their ideas:|Two principles:|Two groups:|Study 1:|我的理解：|对我：|另外：|局限：|问题：|目的：|他们的观点：|两条原则：|两组：|研究一：)/, '<span class="tag">$1</span>');
 // ---- saved edits: those baked into the file, then newer ones from this browser ----
 const KEY = "talknotes-edits:" + location.pathname;
 let edits = {};

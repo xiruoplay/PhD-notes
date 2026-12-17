@@ -112,7 +112,7 @@ const DATA = {
 
 const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 // Bold the "My take:" / "For me:" / "Limit(s):" style lead-in on both sides
-const lead = s => esc(s).replace(/^(What it studies:|研究什么：|Our project:|我们的项目：|How it works:|怎么运作：|Example:|例子：|What you do:|玩家做什么：|The AI part:|AI 的部分：|The conference:|会场感受：|Give Me a Hand|Two more:|另外两个：|People:|遇到的人：|What it means to me:|对我的意义：|What it is:|这是什么：|One Kiss:|One Kiss：|New step:|新的一步：|Possible question:|可能的研究问题：|Method:|方法：|Built vs planned:|已实现和设想：|To show:|要展示的：|DIS:|DIS：|My take:|For me:|Also:|Limits?:|Question:|Aims:|Their argument:|Their ideas:|Two principles:|Two groups:|Study 1:|我的理解：|对我：|另外：|局限：|问题：|目的：|他们的观点：|两条原则：|两组：|研究一：)/, '<span class="tag">$1</span>');
+const lead = s => esc(s).replace(/^(What it studies:|研究什么：|Our project:|我们的项目：|How it works:|怎么运作：|Example:|例子：|What you do:|玩家做什么：|The AI part:|AI 的部分：|The conference:|会场感受：|Give Me a Hand|Two more:|另外两个：|People:|遇到的人：|What it means to me:|对我的意义：|Where I am:|现在在哪：|Sydney:|悉尼怎么样：|What it is:|这是什么：|One Kiss:|One Kiss：|New step:|新的一步：|Possible question:|可能的研究问题：|Method:|方法：|Built vs planned:|已实现和设想：|To show:|要展示的：|DIS:|DIS：|My take:|For me:|Also:|Limits?:|Question:|Aims:|Their argument:|Their ideas:|Two principles:|Two groups:|Study 1:|我的理解：|对我：|另外：|局限：|问题：|目的：|他们的观点：|两条原则：|两组：|研究一：)/, '<span class="tag">$1</span>');
 // ---- saved edits: those baked into the file, then newer ones from this browser ----
 const KEY = "talknotes-edits:" + location.pathname;
 let edits = {};
