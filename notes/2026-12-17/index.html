@@ -345,8 +345,12 @@ const DATA = {
           "对我：玩家还要决定什么时候介入，所以时机本身就是玩法的一部分。这和我\"让玩家掌控自己的节奏\"的想法有联系。（这是我自己的联系，不是论文里写的。）"
         ],
         [
-          "The conference: the Creative AI track felt like art again, very different from the rush of big models at the main conference. Many works asked the same question: how much does the person decide, and how much does the AI?",
-          "会场感受：Creative AI track 让我感受到了久违的艺术气息，和主会场大模型、数据大乱炖的焦灼感很不一样。很多作品都在问同一个问题：多少由人决定，多少由 AI 决定？"
+          "The main conference: NeurIPS is huge, but almost everything is about large models and training. Many people came from the US; I only met UK students from Cambridge and Imperial.",
+          "主会场：NeurIPS 真的是一个很大的会议，但基本上都是做大模型、做训练的。很多人来自美国，我只遇到了剑桥和帝国理工的学生。"
+        ],
+        [
+          "The Creative AI track: it felt like art again, very different from the anxious rush of the main conference. Many works asked the same question: how much does the person decide, and how much does the AI?",
+          "Creative AI track：让我感受到了久违的艺术气息，和主会场大模型、数据大乱炖的焦灼感很不一样。很多作品都在问同一个问题：多少由人决定，多少由 AI 决定？"
         ]
       ],
       "extH": [
@@ -480,7 +484,7 @@ const DATA = {
 
 const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 // Bold the "My take:" / "For me:" / "Limit(s):" style lead-in on both sides
-const lead = s => esc(s).replace(/^(What it studies:|研究什么：|Our project:|我们的项目：|How it works:|怎么运作：|Example:|例子：|What you do:|玩家做什么：|The AI part:|AI 的部分：|The conference:|会场感受：|Give Me a Hand|Two more:|另外两个：|People:|遇到的人：|What it means to me:|对我的意义：|Where I am:|现在在哪：|Sydney:|悉尼怎么样：|What it is:|这是什么：|One Kiss:|One Kiss：|New step:|新的一步：|Possible question:|可能的研究问题：|Method:|方法：|Built vs planned:|已实现和设想：|To show:|要展示的：|DIS:|DIS：|My take:|For me:|Also:|Limits?:|Question:|Aims:|Their argument:|Their ideas:|Two principles:|Two groups:|Study 1:|我的理解：|对我：|另外：|局限：|问题：|目的：|他们的观点：|两条原则：|两组：|研究一：)/, '<span class="tag">$1</span>');
+const lead = s => esc(s).replace(/^(What it studies:|研究什么：|Our project:|我们的项目：|How it works:|怎么运作：|Example:|例子：|What you do:|玩家做什么：|The AI part:|AI 的部分：|The conference:|会场感受：|Give Me a Hand|Two more:|另外两个：|People:|遇到的人：|What it means to me:|对我的意义：|Where I am:|现在在哪：|Sydney:|悉尼怎么样：|The main conference:|主会场：|The Creative AI track:|Creative AI track：|What it is:|这是什么：|One Kiss:|One Kiss：|New step:|新的一步：|Possible question:|可能的研究问题：|Method:|方法：|Built vs planned:|已实现和设想：|To show:|要展示的：|DIS:|DIS：|My take:|For me:|Also:|Limits?:|Question:|Aims:|Their argument:|Their ideas:|Two principles:|Two groups:|Study 1:|我的理解：|对我：|另外：|局限：|问题：|目的：|他们的观点：|两条原则：|两组：|研究一：)/, '<span class="tag">$1</span>');
 // ---- saved edits: those baked into the file, then newer ones from this browser ----
 const KEY = "talknotes-edits:" + location.pathname;
 let edits = {};
