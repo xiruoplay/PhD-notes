@@ -349,6 +349,59 @@ const DATA = {
       ]
     ]
   },
+  "after": [
+    {
+      "h": [
+        "NeurIPS 2026: our project and what I learned",
+        "NeurIPS 2026：我们的项目和参会收获"
+      ],
+      "src": "Love Mission 404 (我的恋综超失控！): Manufacturing Spontaneity in a Generative Dating Show · Wang*, Li*, Qian & Fang (*equal contribution) · NeurIPS 2026 Creative AI Track, Session 3A (Sydney)",
+      "main": [
+        [
+          "Our project: Love Mission 404 is an AI dating-show game. The player is the backstage director: they arrange meetings, eavesdrop, persuade contestants and edit their private letters. An LLM plays each contestant from their persona, memories and intentions, so the player can steer the show but can't decide exactly what happens.",
+          "我们的项目：《我的恋综超失控！》（Love Mission 404）是一个 AI 恋综游戏。玩家是幕后导演：安排见面、偷听、说服嘉宾、修改他们的私信。每位嘉宾由大模型根据人设、记忆和意图来扮演，所以玩家能引导节目，但不能决定具体会发生什么。"
+        ],
+        [
+          "For me: players also choose when to step in, so timing is part of the play. That links to my idea of letting players control their own pace (my link, not the paper's).",
+          "对我：玩家还要自己决定什么时候介入，所以时机本身就是玩法的一部分。这和我\"让玩家掌控自己的节奏\"的想法有联系（我自己的联系，不是论文里写的）。"
+        ],
+        [
+          "The Creative AI track felt very different from the anxious rush of big models at the main conference; it felt like art again. People used AI from their own angle and took clear positions, and many works were about agency: how much the person decides, and how much the AI does.",
+          "Creative AI track 和主会场大模型、数据大乱炖的焦灼感很不一样，让我感受到了久违的艺术气息。大家从不同的切入点结合 AI，表达着鲜明的立场，很多作品都在讨论 agency：多少由人决定，多少由 AI 决定。"
+        ]
+      ],
+      "extH": [
+        "More details",
+        "展开"
+      ],
+      "ext": [
+        [
+          "Works I liked: a performance about letting Microsoft Copilot make an artist's life decisions for six months (Don Qui-CoPilot); an AI president's avatar (The Avatar in Chief); and an \"AI Ratatouille\", where a creature in a chef's hat picks ingredients by closing the artist's fingers (Give Me a Hand).",
+          "印象深的作品：一位艺术家把人生决定交给 Microsoft Copilot 六个月后做的表演（Don Qui-CoPilot）；AI 总统化身（The Avatar in Chief）；还有 AI 版《料理鼠王》，厨师帽里的小生物通过让艺术家的手指合上来选食材（Give Me a Hand）。"
+        ],
+        [
+          "I met many interesting people. One person said they were really happy to meet people who make games there, and shared their game homepage with us. We felt the same.",
+          "遇到很多有意思的人。有个人说很开心能在这里遇到做游戏的人，还给我们分享了他的个人游戏主页。我们也一样。"
+        ],
+        [
+          "What it means to me: as someone with an interdisciplinary background, I like using new technology to explore the edges of experience, like emergent stories that LLMs make possible. We live life, and we also distil the fun in it.",
+          "对我的意义：作为交叉学科背景的人，我喜欢用前沿技术探索体验的边界，比如用大模型实现传统游戏做不到的涌现叙事。我们体验生活，也提炼生活的乐趣。"
+        ]
+      ],
+      "ask": [
+        [
+          [
+            "\"How does this connect to your PhD?\"",
+            "\"这和你的 PhD 有什么关系？\""
+          ],
+          [
+            "Many works there, including ours, were about agency: how much the person decides and how much the AI decides. My PhD question is similar for players: how much control they have over their own focus and pace.",
+            "那里很多作品，包括我们的，都在讨论 agency：多少由人决定，多少由 AI 决定。我的 PhD 问题在玩家身上也类似：玩家对自己的专注和节奏有多少掌控。"
+          ]
+        ]
+      ]
+    }
+  ],
   "questions": {
     "h": [
       "Questions for my supervisor",
@@ -377,7 +430,7 @@ const DATA = {
 
 const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 // Bold the "My take:" / "For me:" / "Limit(s):" style lead-in on both sides
-const lead = s => esc(s).replace(/^(What it studies:|研究什么：|My take:|For me:|Also:|Limits?:|Question:|Aims:|Their argument:|Their ideas:|Two principles:|Two groups:|Study 1:|我的理解：|对我：|另外：|局限：|问题：|目的：|他们的观点：|两条原则：|两组：|研究一：)/, '<span class="tag">$1</span>');
+const lead = s => esc(s).replace(/^(What it studies:|研究什么：|Our project:|我们的项目：|How it works:|怎么运作：|Example:|例子：|My take:|For me:|Also:|Limits?:|Question:|Aims:|Their argument:|Their ideas:|Two principles:|Two groups:|Study 1:|我的理解：|对我：|另外：|局限：|问题：|目的：|他们的观点：|两条原则：|两组：|研究一：)/, '<span class="tag">$1</span>');
 // ---- saved edits: those baked into the file, then newer ones from this browser ----
 const KEY = "talknotes-edits:" + location.pathname;
 let edits = {};
@@ -421,17 +474,21 @@ let html = `<header>
 // optional opening section (spoken intro), shown before the papers
 if (DATA.intro) html += `<section><h2>${bi(DATA.intro.h)}</h2>${list(DATA.intro.lines)}</section>`;
 
-for (const p of DATA.papers) {
-  const asks = p.ask.map(([q,a]) => `<div class="qa">${bi(q,"q")}${bi(a,"a")}</div>`).join("");
-  html += `<section>
+// one paper-style section; extH / askH optionally rename the two dropdowns
+const card = p => {
+  const asks = (p.ask || []).map(([q,a]) => `<div class="qa">${bi(q,"q")}${bi(a,"a")}</div>`).join("");
+  return `<section>
     <h2>${bi(p.h)}</h2>
-    <div class="src">${esc(p.src)}</div>
+    ${p.src ? `<div class="src">${esc(p.src)}</div>` : ""}
     ${list(p.main)}
-    ${fold(["Extended", "扩充"], list(p.ext))}
-    ${fold(["If asked", "如果导师问到"], asks)}
+    ${p.ext ? fold(p.extH || ["Extended", "扩充"], list(p.ext)) : ""}
+    ${p.ask ? fold(p.askH || ["If asked", "如果导师问到"], asks) : ""}
   </section>`;
-}
+};
+for (const p of DATA.papers) html += card(p);
 html += `<section><h2>${bi(DATA.overall.h)}</h2>${list(DATA.overall.lines)}</section>`;
+// optional extra sections (same layout as a paper), shown after Overall
+for (const p of (DATA.after || [])) html += card(p);
 html += `<section><h2>${bi(DATA.questions.h)}</h2>${list(DATA.questions.lines, "questions")}</section>`;
 document.getElementById("app").innerHTML = html;
 
