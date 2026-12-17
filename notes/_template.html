@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talk notes — supervision, DD Mon</title>
+<style>
+  :root{
+    --bg:#f7f5f0; --card:#fffdf8; --ink:#22211f; --muted:#6d6a63; --line:#e4dfd4;
+    --accent:#2f5d62; --hover:#eef3f1; --zh:#8a3b12; --qa:#f3efe6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:17px/1.6 -apple-system,"Segoe UI",system-ui,"Microsoft YaHei","PingFang SC",sans-serif}
+  main{max-width:860px;margin:0 auto;padding:40px 22px 80px}
+  header{margin-bottom:28px}
+  h1{font:600 30px/1.25 Georgia,"Songti SC",serif;margin:0 0 6px}
+  .meta{color:var(--muted);font-size:15px}
+  .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;font-size:14px;color:var(--muted)}
+  button{font:inherit;font-size:14px;padding:5px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);cursor:pointer}
+  button:hover{border-color:var(--accent)}
+
+  section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 24px;margin:18px 0}
+  h2{font:600 21px/1.35 Georgia,"Songti SC",serif;margin:0 0 4px;color:var(--accent)}
+  .src{color:var(--muted);font-size:14px;margin-bottom:10px}
+  ul{list-style:none;margin:0;padding:0}
+  li{margin:2px 0}
+
+  /* one bilingual line: EN and ZH stacked in the same cell so height never jumps */
+  .bi{display:grid;padding:3px 8px;margin:0 -8px;border-radius:5px;cursor:default}
+  .bi > span{grid-area:1/1;outline:none;border-radius:3px}
+  .bi .en[contenteditable]{cursor:text}
+  .bi .zh{opacity:0;pointer-events:none;color:var(--zh)}
+  .bi:hover{background:var(--hover)}
+  .bi:hover .en{opacity:0}
+  .bi:hover .zh{opacity:1}
+  /* while editing a line: show EN on top and ZH below, both editable */
+  .bi.editing{background:#fff;box-shadow:0 0 0 1.5px var(--accent)}
+  .bi.editing > span{grid-area:auto}
+  .bi.editing > .en,.bi.editing:hover > .en{opacity:1}
+  .bi.editing > .zh{opacity:1;pointer-events:auto;cursor:text;font-size:.93em;border-top:1px dashed var(--line);margin-top:3px;padding-top:2px}
+
+  #hlbar{position:fixed;z-index:10;display:none;gap:4px;padding:5px;background:#2b2a28;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+  #hlbar button{width:26px;height:26px;padding:0;border:2px solid transparent;border-radius:50%}
+  #hlbar button:hover{border-color:#fff}
+  #hlbar .clear{background:#fff;color:#333;font-size:13px;line-height:1}
+  #status{min-width:60px}
+  /* edited lines: orange bullet + a small reset button on hover */
+  .bi{position:relative}
+  li > .bi.edited::before{color:var(--zh);font-weight:700}
+  .bi .rl{display:none;position:absolute;right:-28px;top:2px;width:24px;height:24px;padding:0;border-radius:50%;font-size:14px;line-height:1;color:var(--muted);background:var(--card)}
+  .bi .rl:hover{color:var(--zh);border-color:var(--zh)}
+  .bi.edited:hover .rl,.bi.edited.editing .rl{display:block}
+  li > .bi{padding-left:24px;position:relative}
+  li > .bi::before{content:"•";position:absolute;left:10px;color:var(--muted)}
+  .tag{font-weight:600}
+
+  details{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
+  summary{cursor:pointer;font-weight:600;color:var(--muted);font-size:15px;list-style:none;display:flex;gap:6px;align-items:center}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"▸";transition:transform .15s;display:inline-block}
+  details[open] > summary::before{transform:rotate(90deg)}
+  summary .bi{margin:0;padding:1px 6px;flex:1}
+  .inner{margin-top:6px}
+  .qa{background:var(--qa);border-radius:8px;padding:8px 12px;margin:8px 0}
+  .qa .q{font-weight:600}
+  .qa .a{padding-left:22px;position:relative}
+  .qa .a::before{content:"→";position:absolute;left:4px;color:var(--muted)}
+  .questions li > .bi::before{content:"?";font-weight:700;color:var(--accent)}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<!-- edits baked in by "Download copy" -->
+<script type="application/json" id="saved">{}</script>
+<script>
+// Each line: [English, 中文]. English comes from your Tab 1 / Extended notes.
+const DATA = {
+  title: ["Talk notes (supervision, DD Mon)", "讲稿笔记（DD 号 supervision）"],
+  meta:  ["Mon D, YYYY · Thea", "YYYY 年 M 月 D 日 · Thea"],
+  papers: [
+  {
+    h: ["1. Paper title", "1. 论文标题"],
+    src: "Authors, Venue Year",
+    main: [
+      ["What it studies: ...", "研究什么：..."],
+      ["My take: ...", "我的理解：..."],
+      ["For me: ...", "对我：..."]
+    ],
+    ext: [
+      ["...", "..."]
+    ],
+    ask: [
+      [["\"Question?\"", "\"问题？\""],
+       ["Answer.", "回答。"]]
+    ]
+  }
+  ],
+  overall: {
+    h: ["Overall", "总结"],
+    lines: [
+      ["...", "..."]
+    ]
+  },
+  questions: {
+    h: ["Questions for my supervisor", "想问导师"],
+    lines: [
+      ["...", "..."]
+    ]
+  }
+};
+
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+// Bold the "My take:" / "For me:" / "Limit(s):" style lead-in on both sides
+const lead = s => esc(s).replace(/^(What it studies:|研究什么：|My take:|For me:|Also:|Limits?:|Question:|Aims:|Their argument:|Their ideas:|Two principles:|Two groups:|Study 1:|我的理解：|对我：|另外：|局限：|问题：|目的：|他们的观点：|两条原则：|两组：|研究一：)/, '<span class="tag">$1</span>');
+// ---- saved edits: those baked into the file, then newer ones from this browser ----
+const KEY = "talknotes-edits:" + location.pathname;
+let edits = {};
+function loadEdits(){
+  let baked = {}, local = {};
+  try { baked = JSON.parse(document.getElementById("saved").textContent || "{}"); } catch(e){}
+  try { local = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e){}
+  edits = Object.assign({}, baked, local);
+}
+
+let n = 0; // every line gets a stable id from its order on the page
+const ORIG = {}; // original text of every line, used by "reset this line"
+const bi = (p, cls="", editable=true) => {
+  const id = "l" + (n++);
+  ORIG[id+"-en"] = lead(p[0]); ORIG[id+"-zh"] = lead(p[1]);
+  const ce = editable ? ' contenteditable="true" spellcheck="false"' : "";
+  const en = edits[id+"-en"] ?? ORIG[id+"-en"];
+  const zh = edits[id+"-zh"] ?? ORIG[id+"-zh"];
+  const edited = editable && (edits[id+"-en"] != null || edits[id+"-zh"] != null);
+  const btn = editable ? `<button class="rl" title="Reset this line to the original text">↺</button>` : "";
+  return `<div class="bi ${cls}${edited ? " edited" : ""}" data-line="${id}"><span class="en" data-id="${id}-en"${ce}>${en}</span><span class="zh" lang="zh" data-id="${id}-zh"${ce}>${zh}</span>${btn}</div>`;
+};
+const list = (arr, cls="") => `<ul class="${cls}">${arr.map(p => `<li>${bi(p)}</li>`).join("")}</ul>`;
+const fold = (label, body) => `<details open><summary>${bi(label, "", false)}</summary><div class="inner">${body}</div></details>`;
+
+function render(){
+n = 0;
+let html = `<header>
+  <h1>${bi(DATA.title)}</h1>
+  <div class="meta">${bi(DATA.meta)}</div>
+  <div class="toolbar">
+    <a href="../../" style="color:var(--accent);text-decoration:none">← All sessions</a>
+    <button id="toggleAll">Collapse all</button>
+    <button id="download">Download copy</button>
+    <button id="reset">Reset edits</button>
+    <span id="status"></span>
+    <span>Hover = Chinese · Click to edit · Select text to highlight · Orange bullet = edited (↺ to reset)</span>
+  </div>
+</header>`;
+
+for (const p of DATA.papers) {
+  const asks = p.ask.map(([q,a]) => `<div class="qa">${bi(q,"q")}${bi(a,"a")}</div>`).join("");
+  html += `<section>
+    <h2>${bi(p.h)}</h2>
+    <div class="src">${esc(p.src)}</div>
+    ${list(p.main)}
+    ${fold(["Extended", "扩充"], list(p.ext))}
+    ${fold(["If asked", "如果导师问到"], asks)}
+  </section>`;
+}
+html += `<section><h2>${bi(DATA.overall.h)}</h2>${list(DATA.overall.lines)}</section>`;
+html += `<section><h2>${bi(DATA.questions.h)}</h2>${list(DATA.questions.lines, "questions")}</section>`;
+document.getElementById("app").innerHTML = html;
+
+// Expand / collapse every dropdown at once (all start open).
+const btn = document.getElementById("toggleAll");
+btn.addEventListener("click", () => {
+  const all = document.querySelectorAll("details");
+  const anyOpen = [...all].some(d => d.open);
+  all.forEach(d => d.open = !anyOpen);
+  btn.textContent = anyOpen ? "Expand all" : "Collapse all";
+});
+const dl = document.getElementById("download");
+dl.addEventListener("click", downloadCopy);
+// on a hosted link the page runs in a frame that blocks downloads, so hide the button there
+if (window.self !== window.top) dl.style.display = "none";
+// two clicks instead of confirm(), which hosted pages block
+const rs = document.getElementById("reset");
+rs.addEventListener("click", () => {
+  if (!rs.dataset.armed) {
+    rs.dataset.armed = "1"; rs.textContent = "Click again to remove all edits";
+    setTimeout(() => { delete rs.dataset.armed; rs.textContent = "Reset edits"; }, 3000);
+    return;
+  }
+  try { localStorage.removeItem(KEY); } catch(e){}
+  document.getElementById("saved").textContent = "{}";
+  loadEdits(); render();
+});
+}
+
+// ---- editing: clicked line shows EN + ZH stacked so both can be edited ----
+document.addEventListener("focusin", e => {
+  const b = e.target.closest && e.target.closest(".bi");
+  if (b && e.target.isContentEditable) b.classList.add("editing");
+});
+document.addEventListener("focusout", e => {
+  const b = e.target.closest && e.target.closest(".bi");
+  if (!b) return;
+  setTimeout(() => { if (!b.contains(document.activeElement)) b.classList.remove("editing"); }, 0);
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && document.activeElement.isContentEditable) document.activeElement.blur();
+});
+
+// ---- autosave to this browser ----
+let saveTimer;
+document.addEventListener("input", e => {
+  const id = e.target.dataset && e.target.dataset.id;
+  if (!id) return;
+  edits[id] = e.target.innerHTML;
+  const b = e.target.closest(".bi"); if (b) b.classList.add("edited");
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveNow, 400);
+});
+function saveNow(){
+  try { localStorage.setItem(KEY, JSON.stringify(edits)); flash("Saved ✓"); }
+  catch(err){ flash("Not saved — use Download copy"); }
+}
+
+// ---- reset one line: drop its saved edit (text + highlights), show the original again ----
+document.addEventListener("mousedown", e => { if (e.target.closest(".rl")) e.preventDefault(); });
+document.addEventListener("click", e => {
+  const btn = e.target.closest(".rl"); if (!btn) return;
+  const b = btn.closest(".bi"), id = b.dataset.line;
+  // null (not delete) so an edit baked into a downloaded copy doesn't come back on reload
+  edits[id+"-en"] = null; edits[id+"-zh"] = null;
+  b.querySelector(".en").innerHTML = ORIG[id+"-en"];
+  b.querySelector(".zh").innerHTML = ORIG[id+"-zh"];
+  b.classList.remove("edited");
+  if (document.activeElement && b.contains(document.activeElement)) document.activeElement.blur();
+  clearTimeout(saveTimer); saveNow(); flash("Line reset ✓");
+});
+function flash(t){
+  const s = document.getElementById("status"); if (!s) return;
+  s.textContent = t; clearTimeout(flash.t); flash.t = setTimeout(() => s.textContent = "", 1800);
+}
+
+// ---- highlight bar: appears when you select text inside a line ----
+const COLORS = ["#fff176", "#b9f6ca", "#ffcdd2", "#bbdefb"];
+const bar = document.createElement("div");
+bar.id = "hlbar";
+bar.innerHTML = COLORS.map(c => `<button title="Highlight" data-c="${c}" style="background:${c}"></button>`).join("")
+  + `<button class="clear" title="Remove highlight" data-c="transparent">✕</button>`;
+document.body.appendChild(bar);
+bar.addEventListener("mousedown", e => e.preventDefault()); // keep the selection
+bar.addEventListener("click", e => {
+  const c = e.target.dataset.c; if (!c) return;
+  document.execCommand("styleWithCSS", false, true);
+  document.execCommand("hiliteColor", false, c);
+  getSelection().collapseToEnd();
+  bar.style.display = "none";
+});
+document.addEventListener("selectionchange", () => {
+  const sel = getSelection();
+  if (!sel.rangeCount || sel.isCollapsed) { bar.style.display = "none"; return; }
+  const node = sel.anchorNode && (sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement);
+  if (!node || !node.closest('[contenteditable="true"]')) { bar.style.display = "none"; return; }
+  const r = sel.getRangeAt(0).getBoundingClientRect();
+  bar.style.display = "flex";
+  bar.style.left = Math.max(8, r.left + r.width / 2 - bar.offsetWidth / 2) + "px";
+  bar.style.top = Math.max(8, r.top - bar.offsetHeight - 8) + "px";
+});
+
+// ---- download a copy of this page with your edits saved inside it ----
+function downloadCopy(){
+  const savedEl = document.getElementById("saved");
+  savedEl.textContent = JSON.stringify(edits).replace(/</g, "\\u003c");
+  const clone = document.documentElement.cloneNode(true);
+  clone.querySelector("#app").innerHTML = "";
+  const hb = clone.querySelector("#hlbar"); if (hb) hb.remove();
+  const blob = new Blob(["<!DOCTYPE html>\n" + clone.outerHTML], {type: "text/html"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "talk_notes_edited.html";
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+loadEdits();
+render();
+</script>
+</body>
+</html>

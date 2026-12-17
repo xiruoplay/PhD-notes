@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talk notes — supervision, 3 Dec</title>
+<style>
+  :root{
+    --bg:#f7f5f0; --card:#fffdf8; --ink:#22211f; --muted:#6d6a63; --line:#e4dfd4;
+    --accent:#2f5d62; --hover:#eef3f1; --zh:#8a3b12; --qa:#f3efe6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:17px/1.6 -apple-system,"Segoe UI",system-ui,"Microsoft YaHei","PingFang SC",sans-serif}
+  main{max-width:860px;margin:0 auto;padding:40px 22px 80px}
+  header{margin-bottom:28px}
+  h1{font:600 30px/1.25 Georgia,"Songti SC",serif;margin:0 0 6px}
+  .meta{color:var(--muted);font-size:15px}
+  .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;font-size:14px;color:var(--muted)}
+  button{font:inherit;font-size:14px;padding:5px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);cursor:pointer}
+  button:hover{border-color:var(--accent)}
+
+  section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 24px;margin:18px 0}
+  h2{font:600 21px/1.35 Georgia,"Songti SC",serif;margin:0 0 4px;color:var(--accent)}
+  .src{color:var(--muted);font-size:14px;margin-bottom:10px}
+  ul{list-style:none;margin:0;padding:0}
+  li{margin:2px 0}
+
+  /* one bilingual line: EN and ZH stacked in the same cell so height never jumps */
+  .bi{display:grid;padding:3px 8px;margin:0 -8px;border-radius:5px;cursor:default}
+  .bi > span{grid-area:1/1;outline:none;border-radius:3px}
+  .bi .en[contenteditable]{cursor:text}
+  .bi .zh{opacity:0;pointer-events:none;color:var(--zh)}
+  .bi:hover{background:var(--hover)}
+  .bi:hover .en{opacity:0}
+  .bi:hover .zh{opacity:1}
+  /* while editing a line: show EN on top and ZH below, both editable */
+  .bi.editing{background:#fff;box-shadow:0 0 0 1.5px var(--accent)}
+  .bi.editing > span{grid-area:auto}
+  .bi.editing > .en,.bi.editing:hover > .en{opacity:1}
+  .bi.editing > .zh{opacity:1;pointer-events:auto;cursor:text;font-size:.93em;border-top:1px dashed var(--line);margin-top:3px;padding-top:2px}
+
+  #hlbar{position:fixed;z-index:10;display:none;gap:4px;padding:5px;background:#2b2a28;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+  #hlbar button{width:26px;height:26px;padding:0;border:2px solid transparent;border-radius:50%}
+  #hlbar button:hover{border-color:#fff}
+  #hlbar .clear{background:#fff;color:#333;font-size:13px;line-height:1}
+  #status{min-width:60px}
+  /* edited lines: orange bullet + a small reset button on hover */
+  .bi{position:relative}
+  li > .bi.edited::before{color:var(--zh);font-weight:700}
+  .bi .rl{display:none;position:absolute;right:-28px;top:2px;width:24px;height:24px;padding:0;border-radius:50%;font-size:14px;line-height:1;color:var(--muted);background:var(--card)}
+  .bi .rl:hover{color:var(--zh);border-color:var(--zh)}
+  .bi.edited:hover .rl,.bi.edited.editing .rl{display:block}
+  li > .bi{padding-left:24px;position:relative}
+  li > .bi::before{content:"•";position:absolute;left:10px;color:var(--muted)}
+  .tag{font-weight:600}
+
+  details{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
+  summary{cursor:pointer;font-weight:600;color:var(--muted);font-size:15px;list-style:none;display:flex;gap:6px;align-items:center}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"▸";transition:transform .15s;display:inline-block}
+  details[open] > summary::before{transform:rotate(90deg)}
+  summary .bi{margin:0;padding:1px 6px;flex:1}
+  .inner{margin-top:6px}
+  .qa{background:var(--qa);border-radius:8px;padding:8px 12px;margin:8px 0}
+  .qa .q{font-weight:600}
+  .qa .a{padding-left:22px;position:relative}
+  .qa .a::before{content:"→";position:absolute;left:4px;color:var(--muted)}
+  .questions li > .bi::before{content:"?";font-weight:700;color:var(--accent)}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<!-- edits baked in by "Download copy" -->
+<script type="application/json" id="saved">{"l9-en":"<span class=\"tag\">For me:</span> it supports focusing <span style=\"background-color: rgb(255, 241, 118);\">on adults, mainstream games and co-design</span>. They also ask researchers to be careful with words like \"deficit\" and \"disorder\". That made me look again at \"burden\" in my proposal.","l0-en":"Talk notes(supervision, 3 Dec)","l26-en":"<span style=\"background-color: rgb(255, 241, 118);\">Four neurodivergent researchers (three with ADHD) reviewed</span> 52 papers, plus 48 newer ones, <span style=\"background-color: rgb(255, 241, 118);\">on ADHD technology.</span>","l27-en":null,"l27-zh":null,"l38-en":"<span class=\"tag\">What it studies:</span> when players with disabilities find an AI game assistant useful or annoying. They interviewed 7 experienced players (professional accessibility playtesters) with hearing, vision or motor disabilities. The researchers showed them a demo of an AI assistant for Street Fighter 6 and asked what they thought.","l54-en":"<span class=\"tag\">What it studies:</span> <span style=\"background-color: rgb(255, 241, 118);\">what games autistic adults play, why, and what makes games accessible for them</span>, from their own point of view. They looked at game posts in a large autism subreddit and surveyed 145 autistic adults.","l9-zh":"<span class=\"tag\">对我：</span>这支持我关注成人、主流游戏和 co-design。他们还提醒研究者注意 \"deficit\"、\"disorder\" 这类词，这让我重新审视 proposal 里的 \"burden\"。"}</script>
+<script>
+// Each line: [English, 中文]. English comes from your Tab 1 / Extended notes.
+const DATA = {
+  title: ["Talk notes: six papers (supervision, 3 Dec)", "讲稿笔记：六篇论文（3 号 supervision）"],
+  meta:  ["Dec 2, 2026 · Thea", "2026 年 12 月 2 日 · Thea"],
+  papers: [
+  {
+    h: ["1. The Purpose of Play: How HCI Games Research Fails Neurodivergent Populations", "1. 游戏的目的：HCI 游戏研究如何辜负了神经多样性人群"],
+    src: "Spiel & Gerling, ACM TOCHI 2021",
+    main: [
+      ["What it studies: how HCI games research treats neurodivergent players — who the games are for, how they are designed, where they are played, and what they are for. They reviewed 66 papers. Most games were for kids, designed top-down, for therapy or school.",
+       "研究什么：HCI 游戏研究怎么对待神经多样性玩家——游戏给谁做、怎么设计、在哪里玩、为了什么。他们综述了 66 篇论文。大多面向儿童、自上而下设计，用于治疗或学校。"],
+      ["My take: in most of these papers, the game is there to train or treat. Almost nobody asked the players what they enjoy. The authors say they are not against these games — they just think this side is missing.",
+       "我的理解：大多数论文里，游戏是用来训练或治疗的，几乎没人问过玩家自己喜欢什么。作者说他们不反对这些游戏，只是觉得这一面缺了。"],
+      ["For me: it supports focusing on adults, real games and co-design. They also ask researchers to be careful with words like \"deficit\" and \"disorder\". That made me look again at \"burden\" in my proposal.",
+       "对我：这支持我关注成人、真实游戏和 co-design。他们还提醒研究者注意 \"deficit\"、\"disorder\" 这类词，这让我重新审视 proposal 里的 \"burden\"。"]
+    ],
+    ext: [
+      ["They asked four questions: how neurodiversity is framed, which methods are used, what games and settings, and what play is for.",
+       "他们问了四个问题：神经多样性被怎么描述、用了什么方法、做了什么游戏和在什么场景、游戏是为了什么。"],
+      ["66 ACM papers (2005–2019), sorted by population, research, play and purpose. They used Self-Determination Theory as their main lens, together with models of disability from Disability Studies (their Table 1 lists four: medical, psychological, social, identity). SDT is a theory of motivation: people are more motivated from the inside when they feel in control (autonomy), capable (competence) and connected to others (relatedness). The authors used it to ask whether these games let players feel that way.",
+       "66 篇 ACM 论文（2005–2019），按人群、研究、玩法、目的分类。他们以自我决定理论为主要分析视角，并结合残障研究中的残障模型（论文表 1 列了四种：医学、心理、社会、身份）。SDT（自我决定理论）是一个关于动机的理论：人在感到能自己做主（自主）、觉得自己能行（胜任）、和别人有联系（关联）时，更会发自内心地投入。作者用它来看这些游戏能不能让玩家有这三种感受。"],
+      ["Most work is for children (80%), top-down (85%), and in therapy, medical or school settings. Only 6 papers were about free play. ADHD: 7 papers.",
+       "大多研究针对儿童（80%）、自上而下（85%），在治疗、医疗或学校场景。只有 6 篇是纯粹自由玩。ADHD：7 篇。"],
+      ["Their argument: play becomes a tool for therapy or training, so the games do little to support players' own choices, and enjoyment and immersion get pushed aside.",
+       "他们的观点：游戏变成治疗或训练的工具，所以很少支持玩家自己做选择，乐趣和沉浸感被挤到一边。"],
+      ["They call for more work on adults and on what makes games fun for neurodivergent players.",
+       "他们呼吁多研究成人，以及什么让游戏对神经多样性玩家好玩。"],
+      ["Limit: ACM only; they analysed papers, not game design.",
+       "局限：只查了 ACM；分析的是论文的论述，不是游戏设计。"]
+    ],
+    ask: [
+      [["\"Why is this relevant to you?\"", "\"这篇和你有什么关系？\""],
+       ["It shows the gaps I want to work on: adults, real games, and players' own goals.", "它显示了我想做的空白：成人、真实游戏、玩家自己的目标。"]],
+      [["\"Is your work medical-model?\"", "\"你的研究是医学模式吗？\""],
+       ["I am trying to move away from it. That is why I want to drop \"burden\".", "我在努力离开这种模式，所以想去掉 \"burden\" 这个词。"]]
+    ]
+  },
+  {
+    h: ["2. ADHD and Technology Research – Investigated by Neurodivergent Readers", "2. ADHD 与技术研究——由神经多样性读者审视"],
+    src: "Spiel, Hornecker, Williams & Good, CHI 2022",
+    main: [
+      ["What it studies: how computing and HCI research on ADHD technology describes ADHD, what it aims for, and what role people with ADHD play in it. Four neurodivergent researchers reviewed these papers. Most were tools to diagnose ADHD, or to change behaviour so it fits what is expected, mostly in children (62%).",
+       "研究什么：计算机和 HCI 领域的 ADHD 技术研究怎么描述 ADHD、目标是什么、ADHD 的人在研究里扮演什么角色。四位神经多样性研究者综述了这些论文。大多是诊断 ADHD 的工具，或者改变行为、让它符合别人期待的工具，多数针对儿童（62%）。"],
+      ["My take: people with ADHD are studied, but rarely asked. Many papers aim to \"reduce the burden of ADHD\", the same phrase as in my proposal. The authors' point is that this puts the job of changing on the person, and ignores stigma and the environment.",
+       "我的理解：ADHD 的人被研究，却很少被询问。很多论文的目标是\"减轻 ADHD 的负担\"，和我 proposal 里的说法一样。作者的批评是：这把\"改变\"的责任放在 ADHD 的人身上，忽略了污名和环境的作用。"],
+      ["For me: I should start from how people with ADHD already use technology (the paper's idea), and I'd add games and focus on adults (my idea), not from a fix.",
+       "对我：应该从 ADHD 的人已经怎么使用技术出发（论文的建议），我再加上游戏、聚焦成人（我自己的延伸），而不是从\"矫正\"出发。"]
+    ],
+    ext: [
+      ["Four neurodivergent researchers (three with ADHD) reviewed 52 papers, plus 48 newer ones, on ADHD technology.",
+       "四位神经多样性研究者（三位确诊 ADHD）综述了 52 篇 ADHD 技术论文，另加 48 篇较新的论文。"],
+      ["Of the 52 core papers, 31 presented an intervention or tool (mostly to change behaviour), and about 14 were about diagnosing ADHD. 32 papers (62%) were about children; only 10 (19%) were about adults. 19 papers said they used user-centred design, and the authors think 16 of them (12 projects) really did. But only 5 projects treated people with ADHD as main informants or co-designers; most asked teachers, parents or clinicians instead.",
+       "52 篇核心论文里，31 篇提出了干预或工具（大多是为了改变行为），约 14 篇是关于诊断 ADHD 的。32 篇（62%）针对儿童，只有 10 篇（19%）针对成人。19 篇自称用了以用户为中心的设计，作者认为其中 16 篇（12 个项目）真的做到了。但只有 5 个项目把 ADHD 的人当作主要信息来源或共同设计者，大多数是去问老师、家长或医生。"],
+      ["Papers often describe ADHD as suffering or as a burden to families and society.",
+       "论文常把 ADHD 描述成个人的痛苦，或对家庭和社会的负担。"],
+      ["Participants often resisted. In one study, a vibration was meant to correct behaviour, but participants liked it and did things to get more of it. In another, a participant hid the timers.",
+       "参与者常常\"抵抗\"。一项研究里，振动本来用来纠正行为，参与者却喜欢它、故意去触发；另一项研究里，一位参与者把计时器藏了起来。"],
+      ["Their ideas: attention depends on context. Don't smooth over friction by reflex: when it shows up, ask why it is there (\"access as friction\"). They don't mean adding friction on purpose. And study how people with ADHD already use technology.",
+       "他们的观点：注意力看情境。不要条件反射地把摩擦抹平：出现摩擦时，先问它为什么存在（\"access as friction\"）。他们不是说要故意制造摩擦。还要研究 ADHD 的人已经怎样使用技术。"]
+    ],
+    ask: [
+      [["\"What would you do differently?\"", "\"你会怎么做得不同？\""],
+       ["Ask adults with ADHD first, and design with them, not for them.", "先问 ADHD 成人，和他们一起设计，而不是替他们设计。"]],
+      [["\"Is the word burden wrong?\"", "\"burden 这个词错了吗？\""],
+       ["This paper shows it often puts the problem on the person. I want to reframe it.", "这篇论文显示，这个词常把问题放在个人身上。我想换个说法。"]]
+    ]
+  },
+  {
+    h: ["3. Design Principles of Game AI Assistant (GAIA) for Players with Disabilities: Accessibility Needs and Ethical Concerns", "3. 面向残障玩家的游戏 AI 助手（GAIA）设计原则：无障碍需求与伦理顾虑"],
+    src: "Chae, Seo, Jeong & Doh, IUI 2026",
+    main: [
+      ["What it studies: when players with disabilities find an AI game assistant useful or annoying, and where they draw ethical lines. They interviewed 7 experienced players (professional accessibility playtesters) with hearing, vision or motor disabilities. The researchers showed them a demo of an AI assistant for Street Fighter 6 and asked what they thought.",
+       "研究什么：残障玩家什么时候觉得游戏 AI 助手有用、什么时候觉得烦，以及他们划的伦理边界在哪。他们访谈了 7 位有经验的听障、视障或肢体障碍玩家（专业无障碍测试员）。研究者给他们演示了《街霸6》的 AI 助手原型，再问他们的看法。"],
+      ["My take: players thought it would help most when learning a game or finding settings, and would get in the way during a fight, or when they could find the answer faster themselves. These are reactions to a demo (the paper says participants \"conceptually interacted\" with it), not results from real play.",
+       "我的理解：玩家觉得它在上手新游戏、找设置时最有用，在打架时、或自己能更快找到答案时会碍事。这些是对演示的反应（论文说参与者是\"概念上\"和它互动），不是真实游玩得出的结果。"],
+      ["For me: it is the closest to my idea, but there were no ADHD players. Their term \"accessibility labor\" is useful. They also say \"burden\", but they mean the extra work the game creates, not the player. That is the difference I want in my wording.",
+       "对我：这篇最接近我的想法，但没有 ADHD 玩家。他们的 \"accessibility labor\"（为了让游戏能玩而额外付出的工夫）很有用。他们也用 \"burden\"，但指的是游戏造成的额外工夫，不是说玩家是负担。这正是我想在措辞上做到的区别。"],
+      ["Also: players welcomed help with setup, but not help that competes for their attention or takes away a win they earned.",
+       "另外：玩家欢迎帮忙做设置，但不欢迎和他们抢注意力、或拿走他们靠自己赢来的成就感的帮助。"]
+    ],
+    ext: [
+      ["Three questions: when AI help is useful or disruptive; what interaction fits each moment; and what ethical lines players draw (about control, sense of achievement and fairness).",
+       "三个问题：AI 帮助什么时候有用、什么时候打扰；什么交互适合不同时刻；玩家自己划的伦理边界在哪里（控制权、成就感、公平）。"],
+      ["7 professional accessibility playtesters (3 hearing, 3 vision, 1 motor). Two of them listed heavy cognitive load as a main barrier (\"cognitive overload from dense HUD\", \"high cognitive and mechanical load\"). A GPT-4 Turbo assistant for Street Fighter 6 via Discord, shown as a demo to start discussion. 90–120 min interviews.",
+       "7 位专业无障碍测试员（3 位听障、3 位视障、1 位肢体）。其中两人的主要困难是认知负荷过重（\"cognitive overload from dense HUD\"、\"high cognitive and mechanical load\"）。通过 Discord 运行的《街霸6》GPT-4 助手，只作为演示、引发讨论。每人访谈 90–120 分钟。"],
+      ["Players thought help would be useful for learning and setup, but disruptive in intense play, or when they could find the answer faster themselves. They wanted short answers, visuals and custom layouts. The authors say the Discord setup may have made it feel more disruptive.",
+       "玩家觉得帮助在上手和设置时有用，但在高强度对战时、或自己能更快找到答案时会打扰。他们想要简短的回答、图示和可自定义的界面。作者说，用 Discord 做原型可能让它显得更打扰。"],
+      ["Two principles: (1) adapt to both the game state and the player's state, to protect flow; (2) an ethical frame based on SDT: support the player rather than play for them, explain its reasons, keep multiplayer fair (no acting or predicting for you), and let players change or turn it off.",
+       "两条原则：（1）同时根据游戏状态和玩家状态调整，保护 flow；（2）基于 SDT 的伦理框架：辅助玩家而不是替玩家玩、解释推荐的理由、多人对战保持公平（不替你操作、不帮你预测策略）、玩家可以随时修改或关闭。"],
+      ["The principles come from the interviews. Building a real in-game version and testing them is listed as future work.",
+       "这两条原则来自访谈。做一个真正的游戏内版本并检验它们，是作者列出的后续工作。"]
+    ],
+    ask: [
+      [["\"How is your work different?\"", "\"你的研究有什么不同？\""],
+       ["No one was recruited for attention differences, though two participants listed heavy cognitive load as a barrier. Attention problems may look different from sensory or motor barriers.", "这篇没有因为注意力差异招募任何人，不过有两位参与者把认知负荷过重列为主要困难。注意力方面的困难可能和感官、肢体障碍不一样。"]],
+      [["\"Would you build an assistant?\"", "\"你会做一个助手吗？\""],
+       ["Not yet. First I need to know if ADHD players want one, and when.", "暂时不会。我得先知道 ADHD 玩家想不想要，以及什么时候需要。"]]
+    ]
+  },
+  {
+    h: ["4. Understanding the Perspectives of Autistic Gamers through an Online Autistic Community and a Survey", "4. 通过 autistic 线上社区和问卷了解 autistic 玩家的视角"],
+    src: "Park, Min, Piper & Hayes, ACM TACCESS 2026",
+    main: [
+      ["What it studies: what games autistic adults play, why, and what makes games accessible for them, from their own point of view. They looked at game posts in a large autism subreddit and surveyed 145 autistic adults.",
+       "研究什么：autistic 成年人玩什么游戏、为什么玩、什么让游戏对他们更友好——从他们自己的角度。他们分析了一个大型 autism subreddit 里的游戏帖，并问卷调查了 145 位 autistic 成年人。"],
+      ["My take: they often choose open-world, sandbox and RPG games. The authors think freedom and control may be why, but say it could also be that other genres are less accessible. Reasons for playing their favourite genre: fun (79%), stress relief (67%), playing alone (48%), the story (46%). Of the four things the survey asked about, a respectful community scored highest.",
+       "我的理解：他们常选开放世界、沙盒和 RPG 游戏。作者认为原因可能是自由和控制感，但也说可能只是其他类型在无障碍上做得更差。玩最喜欢那类游戏的原因：好玩（79%）、减压（67%）、一个人玩（48%）、故事（46%）。问卷给的四个因素里，友善的社区得分最高。"],
+      ["For me: I haven't found a study like this for ADHD adults yet, so this method could be my first study.",
+       "对我：我还没找到针对 ADHD 成人的类似研究，所以这个方法可以作为我的第一项研究。"],
+      ["Also: story is not always a burden.",
+       "另外：叙事不一定是负担。"]
+    ],
+    ext: [
+      ["Study 1: 160 posts (read in depth) and 7,989 comments (only counted for game names) from one large autism subreddit (315K members). Posters may not all be autistic. Study 2: a survey of 145 autistic adults.",
+       "研究一：一个大型 autism subreddit（31.5 万成员）里的 160 篇帖子（深入分析）和 7,989 条评论（只统计提到的游戏名）。发帖人不一定都是 autistic。研究二：145 位 autistic 成年人的问卷。"],
+      ["Most mentioned on Reddit: sandbox and life-sim. Most chosen in the survey: RPG, action-adventure, open-world action. The authors link this to freedom, control and creativity.",
+       "Reddit 上提到最多的是沙盒和模拟人生；问卷里最喜欢的是 RPG、动作冒险、开放世界动作。作者把这和自由、控制感、创造性联系起来。"],
+      ["Reasons for playing their favourite genre: fun (79%), stress relief (67%), playing alone (48%) and the story (46%). (Oddly, the discussion later says stress relief \"was not a prominent reason\".)",
+       "玩最喜欢那类游戏的原因：好玩（79%）、减压（67%）、一个人玩（48%）、沉浸在故事里（46%）。（奇怪的是，讨论部分又说减压\"不是主要原因\"，和自己的数据矛盾。）"],
+      ["Of the four things the survey asked about, a respectful community scored highest (4.14/5). One Reddit user said it upsets them when people mock playing on easy mode or using tutorials.",
+       "问卷给的四个因素里，友善的社区得分最高（4.14/5）。一位 Reddit 用户说，看到有人嘲笑玩简单模式或用教程会让他们很难过。"],
+      ["Limits: no way to confirm posters are autistic; English only; four fixed factors in the survey.",
+       "局限：无法确认发帖人都是 autistic；只有英语使用者；问卷只给了四个固定因素。"]
+    ],
+    ask: [
+      [["\"Could you do the same for ADHD?\"", "\"你能对 ADHD 做同样的研究吗？\""],
+       ["Yes, that is one option for my first study. I would need to think about ethics, such as hiding which forum and rewording quotes, as they did.", "可以，这是我第一项研究的一个选项。我需要考虑伦理，比如像他们一样不公开是哪个论坛、改写引文。"]],
+      [["\"What surprised you?\"", "\"什么让你意外？\""],
+       ["About half play for the story, and a respectful community scored higher than autistic representation in games.", "约一半人为了故事而玩；友善社区的得分比游戏里的 autistic 角色代表性更高。"]]
+    ]
+  },
+  {
+    h: ["5. Influence of Game Features on Attention in Adults", "5. 游戏元素对成年人注意力的影响"],
+    src: "Gallen, Schachtner, Anguera-Singla, Anguera & Gazzaley, Frontiers in Psychology 2023",
+    main: [
+      ["What it studies: who does better when a plain attention test is turned into a game, looking at ADHD symptoms, reward sensitivity and age. 94 adults did the same attention task twice: plain squares, and a fishing game version.",
+       "研究什么：把普通注意力测试做成游戏后，哪些人表现更好——主要看 ADHD 症状、对奖励的敏感度和年龄。94 位成年人把同一个注意力任务做了两遍：一个是普通方块版，一个是钓鱼游戏版。"],
+      ["My take: the game version did not help overall. But when targets came often, people with more ADHD symptoms were much less steady on the plain version, and in the game version this gap got smaller. People with fewer symptoms did a bit worse in the game version. Only steadiness held up after statistical correction, not speed or accuracy.",
+       "我的理解：整体上游戏版没有帮助。但目标出现得频繁时，ADHD 症状越多的人在普通版里反应越不稳定，到了游戏版这个差距变小了；症状少的人在游戏版里反而差一点。做统计校正后只有稳定性的结果站得住，速度和准确率没有。"],
+      ["For me: attention depends on context and on the person. The authors think it may be because that group got rewards and feedback much more often. Some results point that way, but they added many game features at once, so they can't say which one mattered. \"Pace\" is my own idea. And it is a lab task, and no one had a diagnosis.",
+       "对我：注意力看情境、也因人而异。作者认为原因可能是这组得到奖励和反馈的次数多得多。有些结果支持这一点，但他们一次加了很多游戏元素，分不清到底是哪一个起作用。\"节奏\"是我自己的延伸。而且这是实验室任务，没有人有诊断（只是自评症状）。"]
+    ],
+    ext: [
+      ["Question: who benefits from game features in an attention task? Focus on ADHD symptoms, reward sensitivity and age.",
+       "问题：在注意力任务里，谁会从游戏元素中受益？主要看 ADHD 症状、对奖励的敏感度和年龄。"],
+      ["94 online adults did the same task twice: plain squares and a fishing game. Same rules and timing.",
+       "94 位线上招募的成年人把同一个任务做两遍：方块版和钓鱼游戏版。规则和时间完全一样。"],
+      ["Two groups: frequent targets (77%) or rare targets (22%).",
+       "两组：目标频繁（77% 要按）或目标稀少（22% 要按）。"],
+      ["Overall, the game version did not help, and was worse with rare targets.",
+       "整体上游戏版没有帮助，目标稀少时反而更慢、更不准。"],
+      ["With frequent targets, people with more ADHD symptoms were much less steady on the plain version (r = 0.55); in the game version this link was weaker (r = 0.28, only a trend). Reward-sensitive people did better in the game version only with frequent targets. Younger people did better in both groups; older people did better on the plain version.",
+       "目标频繁时，ADHD 症状越多的人在普通版里反应越不稳定（r = 0.55）；在游戏版里这个关系变弱（r = 0.28，只到趋势水平）。对奖励敏感的人只在目标频繁组里在游戏版表现更好。年轻人在两组里都更受益；年长的人在普通版里表现更好。"],
+      ["The authors think frequent reward and feedback may be the reason. Some results point that way, but with many features added at once they can't say which one mattered.",
+       "作者认为频繁的奖励和反馈可能是原因。有些结果支持这一点，但一次加了很多元素，分不清是哪一个起作用。"],
+      ["Limits: no one reported an ADHD diagnosis; one lab task; many features added at once; online MTurk sample. They also did not ask whether people found the game version engaging (listed as future work).",
+       "局限：没有人报告 ADHD 诊断；只有一个实验室任务；一次加了很多游戏元素，分不清哪个起作用；样本来自线上 MTurk。他们也没有问参与者觉得游戏版好不好玩（作者列为后续工作）。"]
+    ],
+    ask: [
+      [["\"Does this prove games help ADHD?\"", "\"这能证明游戏对 ADHD 有帮助吗？\""],
+       ["No. Only self-reported symptoms, one lab task, and the effect only appeared with frequent targets.", "不能。只是自评症状、一个实验室任务，而且效果只在目标频繁时出现。"]],
+      [["\"How does it fit with Papers 1 and 2?\"", "\"它和第 1、2 篇怎么放在一起？\""],
+       ["It measures performance, not experience. I use it only to show that attention depends on context.", "它测的是表现，不是体验。我只用它说明注意力看情境。"]]
+    ]
+  },
+  {
+    h: ["6. Game On but Pay the Price: Hyperfocus, Flow, Escapism, Self-Efficacy, and Burnout among Video Gamers with ADHD Traits", "6. 玩得尽兴，代价不小：有 ADHD 特征的玩家中的 hyperfocus、flow、逃避、自我效能感与 burnout"],
+    src: "Pyszkowska, Nowacki & Dziura, Research in Developmental Disabilities 2026",
+    main: [
+      ["What it studies: whether hyperfocus and flow during gaming link to different outcomes (burnout vs feeling capable) in adults with ADHD traits, and whether diagnosed and self-diagnosed people differ. A survey of 310 adult gamers in Poland (174 diagnosed, 136 self-diagnosed).",
+       "研究什么：有 ADHD 特征的成年人玩游戏时的 hyperfocus 和 flow，是否分别和不同结果（burnout 与\"我能行\"）有关，以及确诊和自我认定的人有没有不同。一项问卷研究，310 位波兰成年玩家（174 人确诊，136 人自我认定）。"],
+      ["My take: hyperfocus and flow feel similar, but hyperfocus goes with burnout, and flow goes with feeling capable. The authors think the main difference is control. But they also say the two questionnaires differ mostly in exactly that wording, so part of this comes from how they measured it. Also, each link was clear mainly in one group: hyperfocus–burnout in the self-diagnosed group, flow–feeling capable in the diagnosed group.",
+       "我的理解：hyperfocus 和 flow 感觉很像，但 hyperfocus 跟 burnout 有关，flow 跟\"我能行\"有关。作者认为主要区别是控制感（能不能自己停下来）。但他们也承认，两份问卷的措辞主要就差在这一点，所以这个区别有一部分来自测量方式本身。另外，这两个关系各自只在一组里明显：hyperfocus 和 burnout 主要在自我认定组，flow 和\"我能行\"主要在确诊组。"],
+      ["For me: more focus is not always better. Maybe my goal should be helping players control their focus, including when to stop.",
+       "对我：更专注不一定更好。也许我的目标应该是帮玩家控制自己的专注，包括什么时候停下来。"]
+    ],
+    ext: [
+      ["Aims: do hyperfocus and flow lead to different outcomes (burnout vs self-efficacy)? And do formally diagnosed and self-diagnosed gamers differ?",
+       "目的：hyperfocus 和 flow 是否带来不同结果（burnout 与自我效能感）？正式确诊和自我认定的玩家有没有不同？"],
+      ["310 adult gamers in Poland with ADHD traits (174 diagnosed, 136 self-diagnosed). All self-report questionnaires.",
+       "310 位有 ADHD 特征的波兰成年玩家（174 人确诊，136 人自我认定）。全部是自评问卷。"],
+      ["Hyperfocus and flow are related (r = 0.33) but different. ADHD symptoms go with hyperfocus, not flow.",
+       "hyperfocus 和 flow 有关（r = 0.33）但不是一回事。ADHD 症状和 hyperfocus 相关，和 flow 不相关。"],
+      ["Hyperfocus went with burnout, strongly in the self-diagnosed group (0.45, 0.34) but only weakly in the diagnosed group (0.12, cognitive weariness only). Flow went with self-efficacy clearly in the diagnosed group (0.34), but only weakly in the self-diagnosed group (0.10, and the authors call that model's fit borderline unsatisfactory). The models explain only about 6–21%, and it is a one-time survey, so we can't say which causes which.",
+       "hyperfocus 跟 burnout 有关：在自我认定组里关系强（0.45、0.34），在确诊组里很弱（0.12，只和认知疲倦有关）。flow 跟自我效能感有关：在确诊组里清楚（0.34），在自我认定组里很弱（0.10，作者说这个模型的拟合勉强不达标）。这些模型只解释了约 6–21%，而且只是一次性问卷，不能说谁导致谁。"],
+      ["Playing to escape bad feelings went with hyperfocus; playing to explore and grow went with flow. These are statistical links, not causes, and they overlap: in the diagnosed group, playing to grow also went a little with hyperfocus; in the self-diagnosed group, playing to escape also went with flow.",
+       "为逃避坏情绪而玩，和 hyperfocus 有关；为探索、成长而玩，和 flow 有关。这些是统计上的关联，不是因果，而且有交叉：确诊组里\"为成长而玩\"也和 hyperfocus 有一点关系；自我认定组里\"为逃避而玩\"也和 flow 有关。"],
+      ["The authors say the key difference is control, and they question the \"ADHD superpower\" idea.",
+       "作者说关键区别是控制感，并质疑 \"hyperfocus 是 ADHD 超能力\" 的说法。"],
+      ["Limits (authors): one-time survey; no reasons asked for self-diagnosis; no data on other conditions; no low-ADHD comparison group. My note: the hyperfocus scale measures a general tendency, not gaming.",
+       "局限（作者列的）：一次性问卷，不能说因果；没有问为什么自我诊断；没有测共病；没有低 ADHD 特征的对照组。我的补充：hyperfocus 量表测的是一般倾向，不专门针对游戏。"]
+    ],
+    ask: [
+      [["\"What does this change in your proposal?\"", "\"这对你的 proposal 有什么改变？\""],
+       ["I should not optimise for more focus or longer play. Control and being able to stop matter.", "我不应该追求更专注或玩更久。控制感和能停下来才重要。"]],
+      [["\"They stress formal diagnosis. Do you agree?\"", "\"他们强调正式诊断，你同意吗？\""],
+       ["I see a tension with Paper 2, which takes a neurodiversity view. This paper even uses \"burden\" itself, and warns that self-diagnosis may come from misleading TikTok content. I want to discuss how to handle self-diagnosed participants.", "我觉得这和第 2 篇的神经多样性视角有冲突。这篇自己也用 \"burden\"，还提醒自我诊断可能来自 TikTok 上的错误信息。我想讨论怎么处理自我认定的参与者。"]]
+    ]
+  }
+  ],
+  overall: {
+    h: ["Overall", "总结"],
+    lines: [
+      ["Each paper covers only part of my topic. No paper puts these together: adults with ADHD, normal commercial games, their own view, and help tools or AI.",
+       "每篇只覆盖我题目的一部分。没有一篇把这几样放在一起：ADHD 成人、普通商业游戏、他们自己的看法、辅助工具或 AI。"],
+      ["I want to reframe \"reducing burden\" as \"accessibility labor\", or \"playing the way they want\".",
+       "我想把\"减轻负担\"改成 \"accessibility labor\"，或\"按自己想要的方式玩\"。"],
+      ["Maybe I shouldn't try to make players focus more. It may be better to help them stay in control of their focus, including stopping when they want.",
+       "也许我不该让玩家更专注，更好的是帮他们掌控自己的专注，包括想停就能停。"],
+      ["A possible first step: like Park et al., a descriptive study first (Reddit + survey / interviews), then co-design.",
+       "可能的第一步：参考 Park，先做描述性研究（Reddit + 问卷 / 访谈），再 co-design。"]
+    ]
+  },
+  questions: {
+    h: ["Questions for my supervisor", "想问导师"],
+    lines: [
+      ["Is it OK to reframe my question this way?", "我可以这样重新定义我的研究问题吗？"],
+      ["Is a descriptive study (like Park et al.) a good first step?", "先做描述性研究（像 Park et al. 那样）是好的第一步吗？"],
+      ["Which papers should I read next?", "接下来我应该读哪些论文？"]
+    ]
+  }
+};
+
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+// Bold the "My take:" / "For me:" / "Limit(s):" style lead-in on both sides
+const lead = s => esc(s).replace(/^(What it studies:|研究什么：|My take:|For me:|Also:|Limits?:|Question:|Aims:|Their argument:|Their ideas:|Two principles:|Two groups:|Study 1:|我的理解：|对我：|另外：|局限：|问题：|目的：|他们的观点：|两条原则：|两组：|研究一：)/, '<span class="tag">$1</span>');
+// ---- saved edits: those baked into the file, then newer ones from this browser ----
+const KEY = "talknotes-edits:" + location.pathname;
+let edits = {};
+function loadEdits(){
+  let baked = {}, local = {};
+  try { baked = JSON.parse(document.getElementById("saved").textContent || "{}"); } catch(e){}
+  try { local = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e){}
+  edits = Object.assign({}, baked, local);
+}
+
+let n = 0; // every line gets a stable id from its order on the page
+const ORIG = {}; // original text of every line, used by "reset this line"
+const bi = (p, cls="", editable=true) => {
+  const id = "l" + (n++);
+  ORIG[id+"-en"] = lead(p[0]); ORIG[id+"-zh"] = lead(p[1]);
+  const ce = editable ? ' contenteditable="true" spellcheck="false"' : "";
+  const en = edits[id+"-en"] ?? ORIG[id+"-en"];
+  const zh = edits[id+"-zh"] ?? ORIG[id+"-zh"];
+  const edited = editable && (edits[id+"-en"] != null || edits[id+"-zh"] != null);
+  const btn = editable ? `<button class="rl" title="Reset this line to the original text">↺</button>` : "";
+  return `<div class="bi ${cls}${edited ? " edited" : ""}" data-line="${id}"><span class="en" data-id="${id}-en"${ce}>${en}</span><span class="zh" lang="zh" data-id="${id}-zh"${ce}>${zh}</span>${btn}</div>`;
+};
+const list = (arr, cls="") => `<ul class="${cls}">${arr.map(p => `<li>${bi(p)}</li>`).join("")}</ul>`;
+const fold = (label, body) => `<details open><summary>${bi(label, "", false)}</summary><div class="inner">${body}</div></details>`;
+
+function render(){
+n = 0;
+let html = `<header>
+  <h1>${bi(DATA.title)}</h1>
+  <div class="meta">${bi(DATA.meta)}</div>
+  <div class="toolbar">
+    <a href="../../" style="color:var(--accent);text-decoration:none">← All sessions</a>
+    <button id="toggleAll">Collapse all</button>
+    <button id="download">Download copy</button>
+    <button id="reset">Reset edits</button>
+    <span id="status"></span>
+    <span>Hover = Chinese · Click to edit · Select text to highlight · Orange bullet = edited (↺ to reset)</span>
+  </div>
+</header>`;
+
+for (const p of DATA.papers) {
+  const asks = p.ask.map(([q,a]) => `<div class="qa">${bi(q,"q")}${bi(a,"a")}</div>`).join("");
+  html += `<section>
+    <h2>${bi(p.h)}</h2>
+    <div class="src">${esc(p.src)}</div>
+    ${list(p.main)}
+    ${fold(["Extended", "扩充"], list(p.ext))}
+    ${fold(["If asked", "如果导师问到"], asks)}
+  </section>`;
+}
+html += `<section><h2>${bi(DATA.overall.h)}</h2>${list(DATA.overall.lines)}</section>`;
+html += `<section><h2>${bi(DATA.questions.h)}</h2>${list(DATA.questions.lines, "questions")}</section>`;
+document.getElementById("app").innerHTML = html;
+
+// Expand / collapse every dropdown at once (all start open).
+const btn = document.getElementById("toggleAll");
+btn.addEventListener("click", () => {
+  const all = document.querySelectorAll("details");
+  const anyOpen = [...all].some(d => d.open);
+  all.forEach(d => d.open = !anyOpen);
+  btn.textContent = anyOpen ? "Expand all" : "Collapse all";
+});
+const dl = document.getElementById("download");
+dl.addEventListener("click", downloadCopy);
+// on a hosted link the page runs in a frame that blocks downloads, so hide the button there
+if (window.self !== window.top) dl.style.display = "none";
+// two clicks instead of confirm(), which hosted pages block
+const rs = document.getElementById("reset");
+rs.addEventListener("click", () => {
+  if (!rs.dataset.armed) {
+    rs.dataset.armed = "1"; rs.textContent = "Click again to remove all edits";
+    setTimeout(() => { delete rs.dataset.armed; rs.textContent = "Reset edits"; }, 3000);
+    return;
+  }
+  try { localStorage.removeItem(KEY); } catch(e){}
+  document.getElementById("saved").textContent = "{}";
+  loadEdits(); render();
+});
+}
+
+// ---- editing: clicked line shows EN + ZH stacked so both can be edited ----
+document.addEventListener("focusin", e => {
+  const b = e.target.closest && e.target.closest(".bi");
+  if (b && e.target.isContentEditable) b.classList.add("editing");
+});
+document.addEventListener("focusout", e => {
+  const b = e.target.closest && e.target.closest(".bi");
+  if (!b) return;
+  setTimeout(() => { if (!b.contains(document.activeElement)) b.classList.remove("editing"); }, 0);
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && document.activeElement.isContentEditable) document.activeElement.blur();
+});
+
+// ---- autosave to this browser ----
+let saveTimer;
+document.addEventListener("input", e => {
+  const id = e.target.dataset && e.target.dataset.id;
+  if (!id) return;
+  edits[id] = e.target.innerHTML;
+  const b = e.target.closest(".bi"); if (b) b.classList.add("edited");
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveNow, 400);
+});
+function saveNow(){
+  try { localStorage.setItem(KEY, JSON.stringify(edits)); flash("Saved ✓"); }
+  catch(err){ flash("Not saved — use Download copy"); }
+}
+
+// ---- reset one line: drop its saved edit (text + highlights), show the original again ----
+document.addEventListener("mousedown", e => { if (e.target.closest(".rl")) e.preventDefault(); });
+document.addEventListener("click", e => {
+  const btn = e.target.closest(".rl"); if (!btn) return;
+  const b = btn.closest(".bi"), id = b.dataset.line;
+  // null (not delete) so an edit baked into a downloaded copy doesn't come back on reload
+  edits[id+"-en"] = null; edits[id+"-zh"] = null;
+  b.querySelector(".en").innerHTML = ORIG[id+"-en"];
+  b.querySelector(".zh").innerHTML = ORIG[id+"-zh"];
+  b.classList.remove("edited");
+  if (document.activeElement && b.contains(document.activeElement)) document.activeElement.blur();
+  clearTimeout(saveTimer); saveNow(); flash("Line reset ✓");
+});
+function flash(t){
+  const s = document.getElementById("status"); if (!s) return;
+  s.textContent = t; clearTimeout(flash.t); flash.t = setTimeout(() => s.textContent = "", 1800);
+}
+
+// ---- highlight bar: appears when you select text inside a line ----
+const COLORS = ["#fff176", "#b9f6ca", "#ffcdd2", "#bbdefb"];
+const bar = document.createElement("div");
+bar.id = "hlbar";
+bar.innerHTML = COLORS.map(c => `<button title="Highlight" data-c="${c}" style="background:${c}"></button>`).join("")
+  + `<button class="clear" title="Remove highlight" data-c="transparent">✕</button>`;
+document.body.appendChild(bar);
+bar.addEventListener("mousedown", e => e.preventDefault()); // keep the selection
+bar.addEventListener("click", e => {
+  const c = e.target.dataset.c; if (!c) return;
+  document.execCommand("styleWithCSS", false, true);
+  document.execCommand("hiliteColor", false, c);
+  getSelection().collapseToEnd();
+  bar.style.display = "none";
+});
+document.addEventListener("selectionchange", () => {
+  const sel = getSelection();
+  if (!sel.rangeCount || sel.isCollapsed) { bar.style.display = "none"; return; }
+  const node = sel.anchorNode && (sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement);
+  if (!node || !node.closest('[contenteditable="true"]')) { bar.style.display = "none"; return; }
+  const r = sel.getRangeAt(0).getBoundingClientRect();
+  bar.style.display = "flex";
+  bar.style.left = Math.max(8, r.left + r.width / 2 - bar.offsetWidth / 2) + "px";
+  bar.style.top = Math.max(8, r.top - bar.offsetHeight - 8) + "px";
+});
+
+// ---- download a copy of this page with your edits saved inside it ----
+function downloadCopy(){
+  const savedEl = document.getElementById("saved");
+  savedEl.textContent = JSON.stringify(edits).replace(/</g, "\\u003c");
+  const clone = document.documentElement.cloneNode(true);
+  clone.querySelector("#app").innerHTML = "";
+  const hb = clone.querySelector("#hlbar"); if (hb) hb.remove();
+  const blob = new Blob(["<!DOCTYPE html>\n" + clone.outerHTML], {type: "text/html"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "talk_notes_edited.html";
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+loadEdits();
+render();
+</script>
+</body>
+</html>
