@@ -153,6 +153,9 @@ let html = `<header>
   </div>
 </header>`;
 
+// optional opening section (spoken intro), shown before the papers
+if (DATA.intro) html += `<section><h2>${bi(DATA.intro.h)}</h2>${list(DATA.intro.lines)}</section>`;
+
 for (const p of DATA.papers) {
   const asks = p.ask.map(([q,a]) => `<div class="qa">${bi(q,"q")}${bi(a,"a")}</div>`).join("");
   html += `<section>

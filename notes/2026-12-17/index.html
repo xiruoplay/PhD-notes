@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talk notes — supervision, 17 Dec</title>
+<style>
+  :root{
+    --bg:#f7f5f0; --card:#fffdf8; --ink:#22211f; --muted:#6d6a63; --line:#e4dfd4;
+    --accent:#2f5d62; --hover:#eef3f1; --zh:#8a3b12; --qa:#f3efe6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:17px/1.6 -apple-system,"Segoe UI",system-ui,"Microsoft YaHei","PingFang SC",sans-serif}
+  main{max-width:860px;margin:0 auto;padding:40px 22px 80px}
+  header{margin-bottom:28px}
+  h1{font:600 30px/1.25 Georgia,"Songti SC",serif;margin:0 0 6px}
+  .meta{color:var(--muted);font-size:15px}
+  .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;font-size:14px;color:var(--muted)}
+  button{font:inherit;font-size:14px;padding:5px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);cursor:pointer}
+  button:hover{border-color:var(--accent)}
+
+  section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 24px;margin:18px 0}
+  h2{font:600 21px/1.35 Georgia,"Songti SC",serif;margin:0 0 4px;color:var(--accent)}
+  .src{color:var(--muted);font-size:14px;margin-bottom:10px}
+  ul{list-style:none;margin:0;padding:0}
+  li{margin:2px 0}
+
+  /* one bilingual line: EN and ZH stacked in the same cell so height never jumps */
+  .bi{display:grid;padding:3px 8px;margin:0 -8px;border-radius:5px;cursor:default}
+  .bi > span{grid-area:1/1;outline:none;border-radius:3px}
+  .bi .en[contenteditable]{cursor:text}
+  .bi .zh{opacity:0;pointer-events:none;color:var(--zh)}
+  .bi:hover{background:var(--hover)}
+  .bi:hover .en{opacity:0}
+  .bi:hover .zh{opacity:1}
+  /* while editing a line: show EN on top and ZH below, both editable */
+  .bi.editing{background:#fff;box-shadow:0 0 0 1.5px var(--accent)}
+  .bi.editing > span{grid-area:auto}
+  .bi.editing > .en,.bi.editing:hover > .en{opacity:1}
+  .bi.editing > .zh{opacity:1;pointer-events:auto;cursor:text;font-size:.93em;border-top:1px dashed var(--line);margin-top:3px;padding-top:2px}
+
+  #hlbar{position:fixed;z-index:10;display:none;gap:4px;padding:5px;background:#2b2a28;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+  #hlbar button{width:26px;height:26px;padding:0;border:2px solid transparent;border-radius:50%}
+  #hlbar button:hover{border-color:#fff}
+  #hlbar .clear{background:#fff;color:#333;font-size:13px;line-height:1}
+  #status{min-width:60px}
+  /* edited lines: orange bullet + a small reset button on hover */
+  .bi{position:relative}
+  li > .bi.edited::before{color:var(--zh);font-weight:700}
+  .bi .rl{display:none;position:absolute;right:-28px;top:2px;width:24px;height:24px;padding:0;border-radius:50%;font-size:14px;line-height:1;color:var(--muted);background:var(--card)}
+  .bi .rl:hover{color:var(--zh);border-color:var(--zh)}
+  .bi.edited:hover .rl,.bi.edited.editing .rl{display:block}
+  li > .bi{padding-left:24px;position:relative}
+  li > .bi::before{content:"•";position:absolute;left:10px;color:var(--muted)}
+  .tag{font-weight:600}
+
+  details{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
+  summary{cursor:pointer;font-weight:600;color:var(--muted);font-size:15px;list-style:none;display:flex;gap:6px;align-items:center}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"▸";transition:transform .15s;display:inline-block}
+  details[open] > summary::before{transform:rotate(90deg)}
+  summary .bi{margin:0;padding:1px 6px;flex:1}
+  .inner{margin-top:6px}
+  .qa{background:var(--qa);border-radius:8px;padding:8px 12px;margin:8px 0}
+  .qa .q{font-weight:600}
+  .qa .a{padding-left:22px;position:relative}
+  .qa .a::before{content:"→";position:absolute;left:4px;color:var(--muted)}
+  .questions li > .bi::before{content:"?";font-weight:700;color:var(--accent)}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<!-- edits baked in by "Download copy" -->
+<script type="application/json" id="saved">{}</script>
+<script>
+// Each line: [English, 中文]. English comes from your Tab 1 / Extended notes.
+const DATA = {
+  "title": [
+    "Talk notes: three papers (supervision, 17 Dec)",
+    "讲稿笔记：三篇论文（17 号 supervision）"
+  ],
+  "meta": [
+    "Dec 17, 2026 · Thea",
+    "2026 年 12 月 17 日 · Thea"
+  ],
+  "intro": {
+    "h": [
+      "Opening",
+      "开场"
+    ],
+    "lines": [
+      [
+        "Last time we talked about whether there is really a \"burden\" for ADHD players. I was thinking it may be more about letting players play the way they want, like controlling their own focus, or deciding when to stop.",
+        "上次我们讨论了 ADHD 玩家是不是真的有\"负担\"。我在想，也许更重要的是让玩家按自己想要的方式玩，比如掌控自己的专注，或者自己决定什么时候停。"
+      ],
+      [
+        "So this week I looked more into that, and into gaming experience more generally. I was in Sydney most of the time, so I didn't read that much, but I found three papers I think are interesting.",
+        "所以这周我多看了一些这方面的内容，也看了更广的游戏体验研究。我大部分时间在悉尼，读得不多，但找到了三篇我觉得有意思的论文。"
+      ]
+    ]
+  },
+  "papers": [
+    {
+      "h": [
+        "1. \"I Just Wanted to Get It Over and Done With\": A Grounded Theory of Psychological Need Frustration in Video Games",
+        "1. \"我只想赶紧打完\"：电子游戏中心理需求受挫的扎根理论"
+      ],
+      "src": "Ballou & Deterding, CHI PLAY 2023 (Proc. ACM HCI)",
+      "main": [
+        [
+          "What it studies: when and why players feel frustrated in games, and what they do about it. It uses SDT (see 3 Dec): here frustration means feeling forced (autonomy), feeling like a failure (competence), or feeling left out (relatedness). They interviewed 12 adult players.",
+          "研究什么：玩家在游戏里什么时候、为什么会受挫，以及受挫后会怎么做。用的是 SDT（见 12/3）：这里的受挫指感到被强迫（自主）、感到失败（胜任）、或感到被排斥（关联）。他们访谈了 12 位成年玩家。"
+        ],
+        [
+          "My take: players come to a game with expectations. Frustration is strongest when the game is worse than they expected. If it keeps happening, their expectations change, and then they change how they play: they rush through (\"just to get it over and done with\"), change what they do in the game, take breaks or play less, or quit. Rewards, wanting to see the rest of the story, or being a fan can keep them playing anyway.",
+          "我的理解：玩家带着期待进入游戏。游戏比期待的差时，受挫感最强。如果反复发生，期待会改变，然后玩法也会改变：赶紧打完（\"只想赶紧结束\"）、换一种玩法、休息一下或少玩、或者直接放弃。奖励、想看后面的剧情、或者作为粉丝的身份，会让他们继续玩下去。"
+        ],
+        [
+          "For me: it gives me a model of the moments when players change how they play: rushing, pausing, stopping, quitting. I call these \"transitions\" (my word, not the paper's). The authors say these changes happen more between sessions than moment to moment. No ADHD players were recruited, and it is only 12 people.",
+          "对我：它给了我一个模型，解释玩家什么时候改变玩法：赶、停一下、停下来、放弃。我把这些叫作 \"transitions\"（我的说法，不是论文的）。作者说这些变化更多发生在两次游戏之间，而不是每时每刻。没有招募 ADHD 玩家，而且只有 12 人。"
+        ]
+      ],
+      "ext": [
+        [
+          "Two questions: what kinds of need frustration players report in games, and how it starts, works, and affects whether they keep playing.",
+          "两个问题：玩家在游戏里会遇到哪些需求受挫；它怎么产生、怎么起作用、怎么影响玩家是否继续玩。"
+        ],
+        [
+          "12 players aged 18–42, from 10 countries (mostly Global North), interviews of 39–78 minutes. Grounded theory, one coder, with the second author as an \"auditor\". Two participants checked the model and agreed with it.",
+          "12 位 18–42 岁的玩家，来自 10 个国家（大多是发达国家），每次访谈 39–78 分钟。扎根理论，一人编码，第二作者做\"审核\"。两位参与者看过模型，表示认同。"
+        ],
+        [
+          "Nine kinds of frustrating situations. Autonomy: your playstyle is blocked (e.g. unskippable tutorials), you can't play when you want (time, money, hardware), or you feel forced to play (leaving a match gets you banned). Competence: getting stuck, unfair situations, choices that don't matter. Relatedness: cut off from other players (e.g. harassment), from the community, or from the game world.",
+          "九类受挫情境。自主：想要的玩法被限制（如不能跳过的教程）、想玩的时候玩不了（时间、钱、设备）、被迫继续玩（中途离开会被封号）。胜任：卡住没进展、不公平、选择没有意义。关联：和其他玩家疏离（如被骚扰）、和社区疏离、和游戏世界疏离。"
+        ],
+        [
+          "Expectations come from past games and from signals in the game. If frustration is expected (e.g. a fixed story), it hurts less.",
+          "期待来自以前玩过的游戏，也来自游戏里的提示。如果玩家预料到会受挫（比如剧情本来就是固定的），就没那么难受。"
+        ],
+        [
+          "Time scales: players expect some frustration moment to moment, so expectations and behaviour change more from session to session.",
+          "时间尺度：玩家本来就预料到每时每刻会有些挫折，所以期待和行为的改变更多发生在一次次游戏之间。"
+        ],
+        [
+          "Design ideas: think about what expectations players bring, and set expectations clearly (e.g. Candy Crush labels its hard levels).",
+          "设计建议：想想玩家带着什么期待来，并且把期待说清楚（比如 Candy Crush 会标出难关）。"
+        ],
+        [
+          "Limits: 12 people, mostly Global North, mostly big commercial PC/console games; based on what people remember; some factors (like low mood) were seen but not fully worked out.",
+          "局限：12 人，大多来自发达国家，大多是商业 PC/主机游戏；靠回忆；一些因素（比如情绪低落）观察到了但没有充分分析。"
+        ]
+      ],
+      "ask": [
+        [
+          [
+            "\"How is this related to ADHD?\"",
+            "\"这和 ADHD 有什么关系？\""
+          ],
+          [
+            "Not directly. No one was recruited for ADHD. But it gives me a model of when players change or stop playing, which I could test with ADHD players. Maybe attention changes what players expect, or how fast frustration builds up, but that's my guess, not the paper's.",
+            "不直接相关，没有因为 ADHD 招募任何人。但它给了我一个\"玩家什么时候改变或停止玩\"的模型，我可以在 ADHD 玩家身上检验。也许注意力会影响玩家的期待，或者受挫积累的速度，但这是我的猜测，不是论文的结论。"
+          ]
+        ],
+        [
+          [
+            "\"What do you mean by transitions?\"",
+            "\"你说的 transitions 是什么意思？\""
+          ],
+          [
+            "Moments when players change how they play: rush, slow down, take a break, stop. The paper describes these, but doesn't use that word.",
+            "玩家改变玩法的时刻：赶、放慢、休息、停下。论文描述了这些行为，但没有用这个词。"
+          ]
+        ]
+      ]
+    },
+    {
+      "h": [
+        "2. Playing on Hard Mode: Accessibility, Difficulty, and Joy in Video Game Adoption for Gamers with Disabilities",
+        "2. 困难模式：残障玩家在选择和上手游戏中的无障碍、难度与乐趣"
+      ],
+      "src": "Martinez, Froehlich & Fogarty, CHI 2024",
+      "main": [
+        [
+          "What it studies: how disabled gamers find games, check whether they can play them, and adapt them. They interviewed 13 gamers with different disabilities. 4 of them have ADHD, always together with other conditions.",
+          "研究什么：残障玩家怎么找游戏、怎么判断自己能不能玩、怎么调整游戏。他们访谈了 13 位有不同残障的玩家，其中 4 位有 ADHD，而且都同时有其他状况。"
+        ],
+        [
+          "My take: they don't just struggle. They change settings or devices, change their expectations (push through or give up), and change how they play. Two participants (Dylan and Mira, both with ADHD and other conditions) play Mario Kart to explore the world, not to race: partly because racing is hard for them, partly because they love the levels. Most participants enjoyed making \"their own game\".",
+          "我的理解：他们不只是在挣扎。他们改设置或设备、调整期待（硬撑下去或放弃）、改变玩法。两位参与者（Dylan 和 Mira，都有 ADHD 和其他状况）把《马力欧赛车》当成探索世界的游戏，而不是比赛：一方面因为比赛对他们太难，一方面因为他们喜欢关卡设计。大多数参与者很享受创造\"自己的游戏\"。"
+        ],
+        [
+          "For me: it supports \"playing the way they want\". The authors warn that a fix, like a Mario Kart driving assistant that keeps you on the road, could stop this kind of play. Options are better than one fix. Their idea of \"access difficulty\" is also useful: difficulty that comes from a mismatch between the player and the game. It can be satisfying for one player and frustrating for another.",
+          "对我：它支持\"按自己想要的方式玩\"。作者提醒，一个\"修正\"，比如让你不会冲出赛道的驾驶助手，可能反而会阻止这种玩法。提供选项比单一的修正更好。他们的 \"access difficulty\"（玩家和游戏不匹配带来的难度）也很有用：同一种难度，对一个玩家是乐趣，对另一个是挫败。"
+        ],
+        [
+          "Also: they write about taking the burden off the gamer, meaning the burden is on the game, not the player. This is like the GAIA paper on 3 Dec.",
+          "另外：他们写到要把负担从玩家身上拿走，也就是说负担在游戏，不在玩家。这和 12/3 的 GAIA 论文一样。"
+        ]
+      ],
+      "ext": [
+        [
+          "Three phases: Discovery (finding games), Evaluation (checking if a game works for you), Adaptation (learning it and making it work).",
+          "三个阶段：发现（找游戏）、评估（判断适不适合自己）、调适（上手并让它能玩）。"
+        ],
+        [
+          "16 interviews; two people were fake participants, so 13 were analysed. Recruited online (e.g. r/DisabledGamers). One nonverbal participant took part through family members plus watching him play. The first author is neurodivergent.",
+          "共 16 次访谈，其中两人是冒充的参与者，最后分析了 13 人。网上招募（如 r/DisabledGamers）。一位不说话的参与者通过家人代答并观察他玩游戏来参与。第一作者是神经多样性者。"
+        ],
+        [
+          "Four ways of adapting: adapt the game (settings, difficulty, mods), adapt the system (controllers, assistive tech), adapt expectations (push through or give up), adapt play (choose characters or activities, make new goals and rules).",
+          "四种调适方式：改游戏（设置、难度、mod）、改系统（手柄、辅助技术）、改期待（硬撑或放弃）、改玩法（选角色或活动、定新目标和规则）。"
+        ],
+        [
+          "Over time: some try another game instead (repeated discovery), some set things up once (one-time fix), some keep adjusting (iterative adaptation).",
+          "随时间看：有人直接换游戏（反复发现），有人一次设好（一次性修正），有人一直在调整（迭代调适）。"
+        ],
+        [
+          "Ideas: \"access difficulty\"; \"disabled gaming\" (like queer gaming: own goals and unusual ways to play); consequence-based accessibility (weighing what you gain against costs like triggered symptoms or fatigue).",
+          "概念：\"access difficulty\"；\"disabled gaming\"（类似 queer gaming：有自己的目标和不寻常的玩法）；consequence-based accessibility（权衡收获和代价，比如诱发症状或疲劳）。"
+        ],
+        [
+          "Four recommendations: support community resources; opt-in features and customisation; social and independent access; room for unusual play and metagames.",
+          "四条建议：支持社区资源；可选功能和自定义；社交支持和独立完成都要支持；给非常规玩法和 metagame 留空间。"
+        ],
+        [
+          "ADHD details: Mira's ADHD \"causes executive dysfunction & trouble focusing\", and she found indie games less overstimulating than big-budget games. The paper doesn't analyse ADHD separately.",
+          "ADHD 相关：Mira 说 ADHD 导致执行功能困难和难以集中注意力，她觉得独立游戏比大制作游戏的画面刺激少。论文没有单独分析 ADHD。"
+        ],
+        [
+          "Limits (my note, the paper has no limits section): 13 people with very different disabilities; ADHD not looked at on its own; one person did the coding.",
+          "局限（我的补充，论文没有单独的局限部分）：13 人，残障类型差异很大；没有单独看 ADHD；只有一人编码。"
+        ]
+      ],
+      "ask": [
+        [
+          [
+            "\"How many had ADHD, and what did they say?\"",
+            "\"有几个人有 ADHD？他们说了什么？\""
+          ],
+          [
+            "4 of 13, always with other conditions. The paper doesn't analyse ADHD separately, so I can't say what came from ADHD. Mira mentioned trouble focusing, and found big-budget games overstimulating.",
+            "13 人里 4 人，都同时有其他状况。论文没有单独分析 ADHD，所以分不清哪些来自 ADHD。Mira 提到难以集中注意力，觉得大制作游戏刺激太多。"
+          ]
+        ],
+        [
+          [
+            "\"Isn't adapting just extra work?\"",
+            "\"调适不就是额外的负担吗？\""
+          ],
+          [
+            "Both. Some enjoyed it, like a puzzle on top of the game; others found it too much and switched games. The authors say players weigh the cost against what they gain.",
+            "两者都有。有人觉得像在游戏上面再解一道谜，很享受；有人觉得太累，直接换游戏。作者说玩家会权衡代价和收获。"
+          ]
+        ]
+      ]
+    },
+    {
+      "h": [
+        "3. Player Discretion is Advised: Designing for Rule-Changing Play",
+        "3. 由玩家自行决定：为\"改规则\"的玩法而设计"
+      ],
+      "src": "Balcı, Iacovides & Kirman, CHI 2026",
+      "main": [
+        [
+          "What it studies: how to design video games that invite players to make and change the rules. The first author made a two-player platform shooter. After each round, the loser can change the game's settings (speed, size, gravity, key bindings…) and write \"house rules\". It was playtested with 7 pairs of friends (14 PhD students).",
+          "研究什么：怎么设计让玩家自己定规则、改规则的游戏。第一作者做了一个双人平台射击游戏。每轮结束后，输的一方可以改游戏参数（速度、大小、重力、按键…），还可以写\"house rules\"（自定规则）。用 7 对朋友（14 位博士生）做了试玩。"
+        ],
+        [
+          "My take: players invented their own games, like riding big slow bullets, or racing to the top of the level. Even when the game ends was left to the players: \"First player to reach 9 points wins\" is just an editable note. Freedom came with responsibility: some players found it fun, others found it hard or unwelcome.",
+          "我的理解：玩家发明了自己的玩法，比如骑在又大又慢的子弹上，或者比谁先到关卡顶部。连游戏什么时候结束都交给玩家：\"先得 9 分的人赢\"只是一条可以改的笔记。自由也带来责任：有的玩家觉得好玩，有的觉得难或者不喜欢。"
+        ],
+        [
+          "For me: it shows one way a game can hand control to players, including when to stop. But it is two-player and social, and the authors themselves ask whether it works in single-player. Also, more choices may mean more work; I'd want to ask ADHD players about that (my idea).",
+          "对我：它展示了游戏把控制权交给玩家的一种方式，包括什么时候停。但这是双人、社交的游戏，作者自己也问单人游戏行不行。另外，选择更多可能也意味着更累，我想问问 ADHD 玩家（我自己的想法）。"
+        ]
+      ],
+      "ext": [
+        [
+          "Background: rules in code are \"thin\" (no room for judgement); house rules are \"thick\" (players decide what they mean).",
+          "背景：代码里的规则是\"薄\"的（没有判断空间）；house rules 是\"厚\"的（由玩家决定怎么理解）。"
+        ],
+        [
+          "Three design themes: open up the game's rules and settings; bring players' unwritten rules to the surface; let players set the goals (winning, scoring, ending).",
+          "三个设计主题：开放游戏的规则和参数；让玩家心里的隐性规则显现出来；让玩家自己定目标（输赢、计分、结束）。"
+        ],
+        [
+          "Two phases each round: a \"design phase\" to change rules, then a \"play phase\".",
+          "每轮两个阶段：先\"设计阶段\"改规则，再\"游玩阶段\"。"
+        ],
+        [
+          "Players enjoyed breaking the game, and some asked \"please don't fix this bug\".",
+          "玩家很享受把游戏玩坏，有人说\"请不要修这个 bug\"。"
+        ],
+        [
+          "Method: research through design over about 4 months: a design journal (23 entries), 32 git commits, 7 playtests of 20–60 minutes, interviews after 5 of them. The authors say they did not formally analyse the player data.",
+          "方法：设计研究（research through design），约 4 个月：设计日志（23 篇）、32 次 git 提交、7 次 20–60 分钟的试玩，其中 5 次后有访谈。作者说没有正式分析玩家数据。"
+        ],
+        [
+          "Limits (authors): one game, multiplayer only, no story; shaped by the designers' own skills; player experience not studied. My note: the playtesters were PhD students who play games regularly, not disabled or ADHD players.",
+          "局限（作者列的）：只有一个游戏，只有多人，没有剧情；受设计者自身能力影响；没有系统研究玩家体验。我的补充：试玩者是经常玩游戏的博士生，不是残障或 ADHD 玩家。"
+        ]
+      ],
+      "ask": [
+        [
+          [
+            "\"How would this work in single-player?\"",
+            "\"单人游戏怎么做？\""
+          ],
+          [
+            "I'm not sure, and the authors list it as an open question too. Maybe letting players set their own goals and stopping points. I'd want to ask ADHD players.",
+            "我还不确定，作者也把它列为待解决的问题。也许可以让玩家自己定目标和停止点。我想问问 ADHD 玩家。"
+          ]
+        ],
+        [
+          [
+            "\"Is this research or just a game?\"",
+            "\"这是研究还是只是做了个游戏？\""
+          ],
+          [
+            "Research through design. The findings are design themes from the authors' own reflection, not tested results.",
+            "是设计研究。结论是作者反思得出的设计主题，不是检验过的结果。"
+          ]
+        ]
+      ]
+    }
+  ],
+  "overall": {
+    "h": [
+      "Overall",
+      "总结"
+    ],
+    "lines": [
+      [
+        "All three show players changing how they play: because of frustration (Paper 1), because of barriers and what they enjoy (Paper 2), and because the game lets them (Paper 3).",
+        "三篇都显示玩家会改变玩法：因为受挫（第 1 篇）、因为障碍和自己的喜好（第 2 篇）、因为游戏允许（第 3 篇）。"
+      ],
+      [
+        "Paper 1 explains when players change or stop; Paper 2 shows disabled players, some with ADHD, already doing it; Paper 3 shows how a game could support it.",
+        "第 1 篇解释玩家什么时候改变或停止；第 2 篇显示残障玩家（包括一些 ADHD 玩家）已经在这样做；第 3 篇展示游戏可以怎么支持这一点。"
+      ],
+      [
+        "None of them focuses on ADHD, and none looks at pacing directly.",
+        "没有一篇专门研究 ADHD，也没有一篇直接研究节奏。"
+      ],
+      [
+        "So these seem to support the direction from last time. Maybe I could focus on pacing and transitions: when and how ADHD players speed up, slow down, take breaks or stop, and how games could let them control this.",
+        "所以这些似乎支持上次讨论的方向。也许我可以聚焦在节奏和 transitions 上：ADHD 玩家什么时候、怎样加快、放慢、休息或停下，以及游戏可以怎样让他们自己掌控。"
+      ]
+    ]
+  },
+  "questions": {
+    "h": [
+      "Questions for my supervisor",
+      "想问导师"
+    ],
+    "lines": [
+      [
+        "Do these support the direction we talked about? Should I focus on pacing and transitions?",
+        "这些支持我们上次讨论的方向吗？我应该聚焦在节奏和 transitions 上吗？"
+      ],
+      [
+        "Is \"transitions\" a clear word for this, or is there a better existing term?",
+        "\"transitions\" 这个词清楚吗？还是有更合适的现有术语？"
+      ],
+      [
+        "Should I focus on single-player games?",
+        "我应该聚焦单人游戏吗？"
+      ],
+      [
+        "Could Ballou & Deterding's model be a starting point for interviews with ADHD players?",
+        "Ballou 和 Deterding 的模型能作为访谈 ADHD 玩家的起点吗？"
+      ]
+    ]
+  }
+};
+
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+// Bold the "My take:" / "For me:" / "Limit(s):" style lead-in on both sides
+const lead = s => esc(s).replace(/^(What it studies:|研究什么：|My take:|For me:|Also:|Limits?:|Question:|Aims:|Their argument:|Their ideas:|Two principles:|Two groups:|Study 1:|我的理解：|对我：|另外：|局限：|问题：|目的：|他们的观点：|两条原则：|两组：|研究一：)/, '<span class="tag">$1</span>');
+// ---- saved edits: those baked into the file, then newer ones from this browser ----
+const KEY = "talknotes-edits:" + location.pathname;
+let edits = {};
+function loadEdits(){
+  let baked = {}, local = {};
+  try { baked = JSON.parse(document.getElementById("saved").textContent || "{}"); } catch(e){}
+  try { local = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e){}
+  edits = Object.assign({}, baked, local);
+}
+
+let n = 0; // every line gets a stable id from its order on the page
+const ORIG = {}; // original text of every line, used by "reset this line"
+const bi = (p, cls="", editable=true) => {
+  const id = "l" + (n++);
+  ORIG[id+"-en"] = lead(p[0]); ORIG[id+"-zh"] = lead(p[1]);
+  const ce = editable ? ' contenteditable="true" spellcheck="false"' : "";
+  const en = edits[id+"-en"] ?? ORIG[id+"-en"];
+  const zh = edits[id+"-zh"] ?? ORIG[id+"-zh"];
+  const edited = editable && (edits[id+"-en"] != null || edits[id+"-zh"] != null);
+  const btn = editable ? `<button class="rl" title="Reset this line to the original text">↺</button>` : "";
+  return `<div class="bi ${cls}${edited ? " edited" : ""}" data-line="${id}"><span class="en" data-id="${id}-en"${ce}>${en}</span><span class="zh" lang="zh" data-id="${id}-zh"${ce}>${zh}</span>${btn}</div>`;
+};
+const list = (arr, cls="") => `<ul class="${cls}">${arr.map(p => `<li>${bi(p)}</li>`).join("")}</ul>`;
+const fold = (label, body) => `<details open><summary>${bi(label, "", false)}</summary><div class="inner">${body}</div></details>`;
+
+function render(){
+n = 0;
+let html = `<header>
+  <h1>${bi(DATA.title)}</h1>
+  <div class="meta">${bi(DATA.meta)}</div>
+  <div class="toolbar">
+    <a href="../../" style="color:var(--accent);text-decoration:none">← All sessions</a>
+    <button id="toggleAll">Collapse all</button>
+    <button id="download">Download copy</button>
+    <button id="reset">Reset edits</button>
+    <span id="status"></span>
+    <span>Hover = Chinese · Click to edit · Select text to highlight · Orange bullet = edited (↺ to reset)</span>
+  </div>
+</header>`;
+
+// optional opening section (spoken intro), shown before the papers
+if (DATA.intro) html += `<section><h2>${bi(DATA.intro.h)}</h2>${list(DATA.intro.lines)}</section>`;
+
+for (const p of DATA.papers) {
+  const asks = p.ask.map(([q,a]) => `<div class="qa">${bi(q,"q")}${bi(a,"a")}</div>`).join("");
+  html += `<section>
+    <h2>${bi(p.h)}</h2>
+    <div class="src">${esc(p.src)}</div>
+    ${list(p.main)}
+    ${fold(["Extended", "扩充"], list(p.ext))}
+    ${fold(["If asked", "如果导师问到"], asks)}
+  </section>`;
+}
+html += `<section><h2>${bi(DATA.overall.h)}</h2>${list(DATA.overall.lines)}</section>`;
+html += `<section><h2>${bi(DATA.questions.h)}</h2>${list(DATA.questions.lines, "questions")}</section>`;
+document.getElementById("app").innerHTML = html;
+
+// Expand / collapse every dropdown at once (all start open).
+const btn = document.getElementById("toggleAll");
+btn.addEventListener("click", () => {
+  const all = document.querySelectorAll("details");
+  const anyOpen = [...all].some(d => d.open);
+  all.forEach(d => d.open = !anyOpen);
+  btn.textContent = anyOpen ? "Expand all" : "Collapse all";
+});
+const dl = document.getElementById("download");
+dl.addEventListener("click", downloadCopy);
+// on a hosted link the page runs in a frame that blocks downloads, so hide the button there
+if (window.self !== window.top) dl.style.display = "none";
+// two clicks instead of confirm(), which hosted pages block
+const rs = document.getElementById("reset");
+rs.addEventListener("click", () => {
+  if (!rs.dataset.armed) {
+    rs.dataset.armed = "1"; rs.textContent = "Click again to remove all edits";
+    setTimeout(() => { delete rs.dataset.armed; rs.textContent = "Reset edits"; }, 3000);
+    return;
+  }
+  try { localStorage.removeItem(KEY); } catch(e){}
+  document.getElementById("saved").textContent = "{}";
+  loadEdits(); render();
+});
+}
+
+// ---- editing: clicked line shows EN + ZH stacked so both can be edited ----
+document.addEventListener("focusin", e => {
+  const b = e.target.closest && e.target.closest(".bi");
+  if (b && e.target.isContentEditable) b.classList.add("editing");
+});
+document.addEventListener("focusout", e => {
+  const b = e.target.closest && e.target.closest(".bi");
+  if (!b) return;
+  setTimeout(() => { if (!b.contains(document.activeElement)) b.classList.remove("editing"); }, 0);
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && document.activeElement.isContentEditable) document.activeElement.blur();
+});
+
+// ---- autosave to this browser ----
+let saveTimer;
+document.addEventListener("input", e => {
+  const id = e.target.dataset && e.target.dataset.id;
+  if (!id) return;
+  edits[id] = e.target.innerHTML;
+  const b = e.target.closest(".bi"); if (b) b.classList.add("edited");
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveNow, 400);
+});
+function saveNow(){
+  try { localStorage.setItem(KEY, JSON.stringify(edits)); flash("Saved ✓"); }
+  catch(err){ flash("Not saved — use Download copy"); }
+}
+
+// ---- reset one line: drop its saved edit (text + highlights), show the original again ----
+document.addEventListener("mousedown", e => { if (e.target.closest(".rl")) e.preventDefault(); });
+document.addEventListener("click", e => {
+  const btn = e.target.closest(".rl"); if (!btn) return;
+  const b = btn.closest(".bi"), id = b.dataset.line;
+  // null (not delete) so an edit baked into a downloaded copy doesn't come back on reload
+  edits[id+"-en"] = null; edits[id+"-zh"] = null;
+  b.querySelector(".en").innerHTML = ORIG[id+"-en"];
+  b.querySelector(".zh").innerHTML = ORIG[id+"-zh"];
+  b.classList.remove("edited");
+  if (document.activeElement && b.contains(document.activeElement)) document.activeElement.blur();
+  clearTimeout(saveTimer); saveNow(); flash("Line reset ✓");
+});
+function flash(t){
+  const s = document.getElementById("status"); if (!s) return;
+  s.textContent = t; clearTimeout(flash.t); flash.t = setTimeout(() => s.textContent = "", 1800);
+}
+
+// ---- highlight bar: appears when you select text inside a line ----
+const COLORS = ["#fff176", "#b9f6ca", "#ffcdd2", "#bbdefb"];
+const bar = document.createElement("div");
+bar.id = "hlbar";
+bar.innerHTML = COLORS.map(c => `<button title="Highlight" data-c="${c}" style="background:${c}"></button>`).join("")
+  + `<button class="clear" title="Remove highlight" data-c="transparent">✕</button>`;
+document.body.appendChild(bar);
+bar.addEventListener("mousedown", e => e.preventDefault()); // keep the selection
+bar.addEventListener("click", e => {
+  const c = e.target.dataset.c; if (!c) return;
+  document.execCommand("styleWithCSS", false, true);
+  document.execCommand("hiliteColor", false, c);
+  getSelection().collapseToEnd();
+  bar.style.display = "none";
+});
+document.addEventListener("selectionchange", () => {
+  const sel = getSelection();
+  if (!sel.rangeCount || sel.isCollapsed) { bar.style.display = "none"; return; }
+  const node = sel.anchorNode && (sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement);
+  if (!node || !node.closest('[contenteditable="true"]')) { bar.style.display = "none"; return; }
+  const r = sel.getRangeAt(0).getBoundingClientRect();
+  bar.style.display = "flex";
+  bar.style.left = Math.max(8, r.left + r.width / 2 - bar.offsetWidth / 2) + "px";
+  bar.style.top = Math.max(8, r.top - bar.offsetHeight - 8) + "px";
+});
+
+// ---- download a copy of this page with your edits saved inside it ----
+function downloadCopy(){
+  const savedEl = document.getElementById("saved");
+  savedEl.textContent = JSON.stringify(edits).replace(/</g, "\\u003c");
+  const clone = document.documentElement.cloneNode(true);
+  clone.querySelector("#app").innerHTML = "";
+  const hb = clone.querySelector("#hlbar"); if (hb) hb.remove();
+  const blob = new Blob(["<!DOCTYPE html>\n" + clone.outerHTML], {type: "text/html"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "talk_notes_edited.html";
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+loadEdits();
+render();
+</script>
+</body>
+</html>
