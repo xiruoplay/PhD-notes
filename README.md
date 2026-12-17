@@ -15,7 +15,8 @@ notes/_template.html       blank page to copy for a new session
 1. Copy `notes/_template.html` to `notes/YYYY-MM-DD/index.html`.
 2. Fill in `DATA` near the bottom of the file: each line is `["English", "中文"]`.
    For an opening section before the papers, add `intro: { h: ["Opening", "开场"], lines: [...] }`.
-   For extra sections after "Overall" (same layout as a paper), add `after: [ {...} ]`;
+   For extra sections before the papers or after "Overall" (same layout as a paper),
+   add `before: [ {...} ]` or `after: [ {...} ]`;
    `extH` / `askH` rename the two dropdowns.
 3. Add a link at the top of the list in `index.html`.
 4. Commit and push. The site updates in a minute or two.

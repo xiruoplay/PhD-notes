@@ -77,8 +77,8 @@
 // Each line: [English, 中文]. English comes from your Tab 1 / Extended notes.
 const DATA = {
   "title": [
-    "Talk notes: three papers (supervision, 17 Dec)",
-    "讲稿笔记：三篇论文（17 号 supervision）"
+    "Talk notes: NeurIPS, two papers and a DIS plan (supervision, 17 Dec)",
+    "讲稿笔记：NeurIPS、两篇论文和 DIS 计划（17 号 supervision）"
   ],
   "meta": [
     "Dec 17, 2026 · Thea",
@@ -95,8 +95,12 @@ const DATA = {
         "上次我们讨论了 ADHD 玩家是不是真的有\"负担\"。我在想，也许更重要的是让玩家按自己想要的方式玩，比如掌控自己的专注，或者自己决定什么时候停。"
       ],
       [
-        "So this week I looked more into that, and into gaming experience more generally. I was in Sydney most of the time, so I didn't read that much, but I found three papers I think are interesting.",
-        "所以这周我多看了一些这方面的内容，也看了更广的游戏体验研究。我大部分时间在悉尼，读得不多，但找到了三篇我觉得有意思的论文。"
+        "So this week I looked more into that, and into gaming experience more generally. I was in Sydney for NeurIPS most of the time, so I didn't read that much, but I found two papers I think are interesting.",
+        "所以这周我多看了一些这方面的内容，也看了更广的游戏体验研究。我大部分时间在悉尼参加 NeurIPS，读得不多，但找到了两篇我觉得有意思的论文。"
+      ],
+      [
+        "Plan for today: NeurIPS first, then the two papers, and at the end I'd like your advice on a side project: a DIS Pictorial.",
+        "今天的安排：先讲 NeurIPS，然后是两篇论文，最后想请你们给一个副线项目提建议：投 DIS Pictorial。"
       ]
     ]
   },
@@ -176,89 +180,8 @@ const DATA = {
     },
     {
       "h": [
-        "2. Playing on Hard Mode: Accessibility, Difficulty, and Joy in Video Game Adoption for Gamers with Disabilities",
-        "2. 困难模式：残障玩家在选择和上手游戏中的无障碍、难度与乐趣"
-      ],
-      "src": "Martinez, Froehlich & Fogarty, CHI 2024",
-      "main": [
-        [
-          "What it studies: how disabled gamers find games, check whether they can play them, and adapt them. They interviewed 13 gamers with different disabilities. 4 of them have ADHD, always together with other conditions.",
-          "研究什么：残障玩家怎么找游戏、怎么判断自己能不能玩、怎么调整游戏。他们访谈了 13 位有不同残障的玩家，其中 4 位有 ADHD，而且都同时有其他状况。"
-        ],
-        [
-          "My take: they don't just struggle. They change settings or devices, change their expectations (push through or give up), and change how they play. Two participants (Dylan and Mira, both with ADHD and other conditions) play Mario Kart to explore the world, not to race: partly because racing is hard for them, partly because they love the levels. Most participants enjoyed making \"their own game\".",
-          "我的理解：他们不只是在挣扎。他们改设置或设备、调整期待（硬撑下去或放弃）、改变玩法。两位参与者（Dylan 和 Mira，都有 ADHD 和其他状况）把《马力欧赛车》当成探索世界的游戏，而不是比赛：一方面因为比赛对他们太难，一方面因为他们喜欢关卡设计。大多数参与者很享受创造\"自己的游戏\"。"
-        ],
-        [
-          "For me: it supports \"playing the way they want\". The authors warn that a fix, like a Mario Kart driving assistant that keeps you on the road, could stop this kind of play. Options are better than one fix. Their idea of \"access difficulty\" is also useful: difficulty that comes from a mismatch between the player and the game. It can be satisfying for one player and frustrating for another.",
-          "对我：它支持\"按自己想要的方式玩\"。作者提醒，一个\"修正\"，比如让你不会冲出赛道的驾驶助手，可能反而会阻止这种玩法。提供选项比单一的修正更好。他们的 \"access difficulty\"（玩家和游戏不匹配带来的难度）也很有用：同一种难度，对一个玩家是乐趣，对另一个是挫败。"
-        ],
-        [
-          "Also: they write about taking the burden off the gamer, meaning the burden is on the game, not the player. This is like the GAIA paper on 3 Dec.",
-          "另外：他们写到要把负担从玩家身上拿走，也就是说负担在游戏，不在玩家。这和 12/3 的 GAIA 论文一样。"
-        ]
-      ],
-      "ext": [
-        [
-          "Three phases: Discovery (finding games), Evaluation (checking if a game works for you), Adaptation (learning it and making it work).",
-          "三个阶段：发现（找游戏）、评估（判断适不适合自己）、调适（上手并让它能玩）。"
-        ],
-        [
-          "16 interviews; two people were fake participants, so 13 were analysed. Recruited online (e.g. r/DisabledGamers). One nonverbal participant took part through family members plus watching him play. The first author is neurodivergent.",
-          "共 16 次访谈，其中两人是冒充的参与者，最后分析了 13 人。网上招募（如 r/DisabledGamers）。一位不说话的参与者通过家人代答并观察他玩游戏来参与。第一作者是神经多样性者。"
-        ],
-        [
-          "Four ways of adapting: adapt the game (settings, difficulty, mods), adapt the system (controllers, assistive tech), adapt expectations (push through or give up), adapt play (choose characters or activities, make new goals and rules).",
-          "四种调适方式：改游戏（设置、难度、mod）、改系统（手柄、辅助技术）、改期待（硬撑或放弃）、改玩法（选角色或活动、定新目标和规则）。"
-        ],
-        [
-          "Over time: some try another game instead (repeated discovery), some set things up once (one-time fix), some keep adjusting (iterative adaptation).",
-          "随时间看：有人直接换游戏（反复发现），有人一次设好（一次性修正），有人一直在调整（迭代调适）。"
-        ],
-        [
-          "Ideas: \"access difficulty\"; \"disabled gaming\" (like queer gaming: own goals and unusual ways to play); consequence-based accessibility (weighing what you gain against costs like triggered symptoms or fatigue).",
-          "概念：\"access difficulty\"；\"disabled gaming\"（类似 queer gaming：有自己的目标和不寻常的玩法）；consequence-based accessibility（权衡收获和代价，比如诱发症状或疲劳）。"
-        ],
-        [
-          "Four recommendations: support community resources; opt-in features and customisation; social and independent access; room for unusual play and metagames.",
-          "四条建议：支持社区资源；可选功能和自定义；社交支持和独立完成都要支持；给非常规玩法和 metagame 留空间。"
-        ],
-        [
-          "ADHD details: Mira's ADHD \"causes executive dysfunction & trouble focusing\", and she found indie games less overstimulating than big-budget games. The paper doesn't analyse ADHD separately.",
-          "ADHD 相关：Mira 说 ADHD 导致执行功能困难和难以集中注意力，她觉得独立游戏比大制作游戏的画面刺激少。论文没有单独分析 ADHD。"
-        ],
-        [
-          "Limits (my note, the paper has no limits section): 13 people with very different disabilities; ADHD not looked at on its own; one person did the coding.",
-          "局限（我的补充，论文没有单独的局限部分）：13 人，残障类型差异很大；没有单独看 ADHD；只有一人编码。"
-        ]
-      ],
-      "ask": [
-        [
-          [
-            "\"How many had ADHD, and what did they say?\"",
-            "\"有几个人有 ADHD？他们说了什么？\""
-          ],
-          [
-            "4 of 13, always with other conditions. The paper doesn't analyse ADHD separately, so I can't say what came from ADHD. Mira mentioned trouble focusing, and found big-budget games overstimulating.",
-            "13 人里 4 人，都同时有其他状况。论文没有单独分析 ADHD，所以分不清哪些来自 ADHD。Mira 提到难以集中注意力，觉得大制作游戏刺激太多。"
-          ]
-        ],
-        [
-          [
-            "\"Isn't adapting just extra work?\"",
-            "\"调适不就是额外的负担吗？\""
-          ],
-          [
-            "Both. Some enjoyed it, like a puzzle on top of the game; others found it too much and switched games. The authors say players weigh the cost against what they gain.",
-            "两者都有。有人觉得像在游戏上面再解一道谜，很享受；有人觉得太累，直接换游戏。作者说玩家会权衡代价和收获。"
-          ]
-        ]
-      ]
-    },
-    {
-      "h": [
-        "3. Player Discretion is Advised: Designing for Rule-Changing Play",
-        "3. 由玩家自行决定：为\"改规则\"的玩法而设计"
+        "2. Player Discretion is Advised: Designing for Rule-Changing Play",
+        "2. 由玩家自行决定：为\"改规则\"的玩法而设计"
       ],
       "src": "Balcı, Iacovides & Kirman, CHI 2026",
       "main": [
@@ -332,16 +255,16 @@ const DATA = {
     ],
     "lines": [
       [
-        "All three show players changing how they play: because of frustration (Paper 1), because of barriers and what they enjoy (Paper 2), and because the game lets them (Paper 3).",
-        "三篇都显示玩家会改变玩法：因为受挫（第 1 篇）、因为障碍和自己的喜好（第 2 篇）、因为游戏允许（第 3 篇）。"
+        "Both papers show players changing how they play: because of frustration (Paper 1), and because the game lets them (Paper 2).",
+        "两篇都显示玩家会改变玩法：因为受挫（第 1 篇），因为游戏允许（第 2 篇）。"
       ],
       [
-        "Paper 1 explains when players change or stop; Paper 2 shows disabled players, some with ADHD, already doing it; Paper 3 shows how a game could support it.",
-        "第 1 篇解释玩家什么时候改变或停止；第 2 篇显示残障玩家（包括一些 ADHD 玩家）已经在这样做；第 3 篇展示游戏可以怎么支持这一点。"
+        "Paper 1 explains when players change or stop; Paper 2 shows how a game could support it.",
+        "第 1 篇解释玩家什么时候改变或停止；第 2 篇展示游戏可以怎么支持这一点。"
       ],
       [
-        "None of them focuses on ADHD, and none looks at pacing directly.",
-        "没有一篇专门研究 ADHD，也没有一篇直接研究节奏。"
+        "Neither focuses on ADHD, and neither looks at pacing directly.",
+        "两篇都没有专门研究 ADHD，也没有直接研究节奏。"
       ],
       [
         "So these seem to support the direction from last time. Maybe I could focus on pacing and transitions: when and how ADHD players speed up, slow down, take breaks or stop, and how games could let them control this.",
@@ -349,7 +272,47 @@ const DATA = {
       ]
     ]
   },
-  "after": [
+  "questions": {
+    "h": [
+      "Questions for my supervisor",
+      "想问导师"
+    ],
+    "lines": [
+      [
+        "Do these support the direction we talked about? Should I focus on pacing and transitions?",
+        "这些支持我们上次讨论的方向吗？我应该聚焦在节奏和 transitions 上吗？"
+      ],
+      [
+        "Is \"transitions\" a clear word for this, or is there a better existing term?",
+        "\"transitions\" 这个词清楚吗？还是有更合适的现有术语？"
+      ],
+      [
+        "Should I focus on single-player games?",
+        "我应该聚焦单人游戏吗？"
+      ],
+      [
+        "Could Ballou & Deterding's model be a starting point for interviews with ADHD players?",
+        "Ballou 和 Deterding 的模型能作为访谈 ADHD 玩家的起点吗？"
+      ],
+      [
+        "DIS: Is this a meaningful research question for HCI?",
+        "DIS：这是一个有价值的 HCI 研究问题吗？"
+      ],
+      [
+        "DIS: Without a new user study, what design evidence would be enough for a Pictorial?",
+        "DIS：不做新的用户研究，什么样的设计证据对 Pictorial 来说足够？"
+      ],
+      [
+        "DIS: Does analysing only my own design work and prototype outputs need ethics approval at Bristol?",
+        "DIS：只分析我自己的设计实践和原型输出，需要 Bristol 的伦理审批吗？"
+      ],
+      [
+        "DIS: Is it worth the time before 11 January, alongside my main PhD work? And would you like to be involved?",
+        "DIS：在 1 月 11 日之前花时间做这个，值得吗？你们想参与吗？"
+      ]
+    ]
+  },
+  "before": [
     {
       "h": [
         "NeurIPS 2026: our project and what I learned",
@@ -414,35 +377,102 @@ const DATA = {
       ]
     }
   ],
-  "questions": {
-    "h": [
-      "Questions for my supervisor",
-      "想问导师"
-    ],
-    "lines": [
-      [
-        "Do these support the direction we talked about? Should I focus on pacing and transitions?",
-        "这些支持我们上次讨论的方向吗？我应该聚焦在节奏和 transitions 上吗？"
+  "after": [
+    {
+      "h": [
+        "Side project: a DIS 2027 Pictorial?",
+        "副线项目：投 DIS 2027 Pictorial？"
       ],
-      [
-        "Is \"transitions\" a clear word for this, or is there a better existing term?",
-        "\"transitions\" 这个词清楚吗？还是有更合适的现有术语？"
+      "src": "Builds on One Kiss: Emojis as Agents of Genre Flux in Generative Comics (Wang, Jiang & Lyu, CHI EA 2026) and my game 《假装只是画漫画》",
+      "main": [
+        [
+          "What it is: before my PhD, I published One Kiss at CHI this year. I'm thinking of building on it for a DIS 2027 Pictorial. It's a side project, not a change of direction.",
+          "这是什么：读博前我在今年的 CHI 发表了 One Kiss。我想在它的基础上投一篇 DIS 2027 Pictorial。这是副线项目，不是改变方向。"
+        ],
+        [
+          "One Kiss: an AI comic tool where people use emojis instead of text prompts. The vague meaning of emojis turned out to be useful: the story slowly changes genre, and 4 of 6 participants said it felt more like directing than prompting.",
+          "One Kiss：一个用 emoji 代替文字 prompt 的 AI 漫画工具。emoji 意思模糊，反而成了优点：故事类型会慢慢变化，6 位参与者里有 4 位觉得更像在导演，而不是在写 prompt。"
+        ],
+        [
+          "New step: in my game 《假装只是画漫画》, players make comics from collage, drawing and dialogue. AI characters then read the comic, possibly in different ways, and act on it. So the comic doesn't just get generated; it moves the story forward.",
+          "新的一步：在我的游戏《假装只是画漫画》里，玩家用拼贴、手绘和对白做漫画。AI 角色读这幅漫画，可能读出不同的意思，再据此行动。所以漫画不只是被生成出来的东西，它会推动故事往前走。"
+        ],
+        [
+          "Possible question: How can the semantic and compositional ambiguity of comics serve as a design resource for human–AI narrative co-creation?",
+          "可能的研究问题：漫画的语义和构成模糊性，能否成为人机叙事共创的设计资源？"
+        ],
+        [
+          "Method: research through design: design explorations, real prototype runs and reflection, with no new user study. The abstract is due around 11 January (to double-check).",
+          "方法：设计研究：做设计探索、展示原型真实运行的案例、写反思，不做新的用户研究。摘要大约 1 月 11 日截止（还要再核对）。"
+        ]
       ],
-      [
-        "Should I focus on single-player games?",
-        "我应该聚焦单人游戏吗？"
+      "extH": [
+        "Open issues",
+        "还要解决的问题"
       ],
-      [
-        "Could Ballou & Deterding's model be a starting point for interviews with ADHD players?",
-        "Ballou 和 Deterding 的模型能作为访谈 ADHD 玩家的起点吗？"
+      "ext": [
+        [
+          "Codes are not the same as ambiguity. If a bird always means \"contact\", the AI is just looking it up. Meaning should also come from panel order and context, or reviewers may ask: why comics, not icons or cards?",
+          "暗号不等于模糊性。如果小鸟固定代表\"联络人\"，AI 只是在查表。意义还要来自分镜顺序和上下文，不然审稿人会问：为什么一定要用漫画，而不是图标或卡牌？"
+        ],
+        [
+          "Built vs planned: I need to separate what is built and observed from what is only planned. Next step: take one comic through the whole loop, from the player's drawing to different AI readings to different outcomes in the game world.",
+          "已实现和设想：要分清哪些已经实现并观察到，哪些还只是设想。下一步：选一幅漫画，完整展示从玩家创作，到不同 AI 的解读，再到不同世界后果的全过程。"
+        ],
+        [
+          "To show: One Kiss Figure 1 (the interface), and one real comic from the game with what the AI did after reading it. Not the 12-page layout plan.",
+          "要展示的：One Kiss 的 Figure 1（界面图），以及游戏里一幅真实的漫画和 AI 读完之后做了什么。不用带 12 页的版面计划。"
+        ]
+      ],
+      "ask": [
+        [
+          [
+            "\"Isn't this a distraction from your PhD?\"",
+            "\"这会不会分散你读博的精力？\""
+          ],
+          [
+            "I started it before my PhD. I'd keep it time-boxed until the abstract deadline, and decide after that.",
+            "这是读博前就开始的项目。我会把时间限定在摘要截止之前，之后再决定要不要继续。"
+          ]
+        ],
+        [
+          [
+            "\"What's new compared to One Kiss?\"",
+            "\"和 One Kiss 比，新在哪里？\""
+          ],
+          [
+            "In One Kiss, the AI turns vague input into a comic. Here, the comic itself becomes the input: AI characters read it and act on it. The meaning should come from the panel order and context, not just from single symbols.",
+            "One Kiss 里，AI 把模糊的输入变成漫画。这里，漫画本身成了输入：AI 角色读它并据此行动。意义应该来自分镜顺序和上下文，而不只是单个符号。"
+          ]
+        ],
+        [
+          [
+            "\"What's your evidence?\"",
+            "\"你的证据是什么？\""
+          ],
+          [
+            "Some parts are built, some are still plans. My next step is to take one comic through the whole loop and see if it really works.",
+            "有些部分已经做出来了，有些还是设想。下一步是拿一幅漫画走完整个流程，看它是不是真的成立。"
+          ]
+        ],
+        [
+          [
+            "\"How does this connect to your PhD?\"",
+            "\"这和你的 PhD 有什么关系？\""
+          ],
+          [
+            "There's a small link: One Kiss already let users control pacing by sketching panels, and both projects are about steering without full control. But I see it as a side project.",
+            "有一点联系：One Kiss 本来就让用户通过画分镜框来控制节奏，两边都是\"引导但不完全控制\"。但我把它当作副线项目。"
+          ]
+        ]
       ]
-    ]
-  }
+    }
+  ]
 };
 
 const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 // Bold the "My take:" / "For me:" / "Limit(s):" style lead-in on both sides
-const lead = s => esc(s).replace(/^(What it studies:|研究什么：|Our project:|我们的项目：|How it works:|怎么运作：|Example:|例子：|What you do:|玩家做什么：|The AI part:|AI 的部分：|The conference:|会场感受：|Give Me a Hand|Two more:|另外两个：|People:|遇到的人：|What it means to me:|对我的意义：|My take:|For me:|Also:|Limits?:|Question:|Aims:|Their argument:|Their ideas:|Two principles:|Two groups:|Study 1:|我的理解：|对我：|另外：|局限：|问题：|目的：|他们的观点：|两条原则：|两组：|研究一：)/, '<span class="tag">$1</span>');
+const lead = s => esc(s).replace(/^(What it studies:|研究什么：|Our project:|我们的项目：|How it works:|怎么运作：|Example:|例子：|What you do:|玩家做什么：|The AI part:|AI 的部分：|The conference:|会场感受：|Give Me a Hand|Two more:|另外两个：|People:|遇到的人：|What it means to me:|对我的意义：|What it is:|这是什么：|One Kiss:|One Kiss：|New step:|新的一步：|Possible question:|可能的研究问题：|Method:|方法：|Built vs planned:|已实现和设想：|To show:|要展示的：|DIS:|DIS：|My take:|For me:|Also:|Limits?:|Question:|Aims:|Their argument:|Their ideas:|Two principles:|Two groups:|Study 1:|我的理解：|对我：|另外：|局限：|问题：|目的：|他们的观点：|两条原则：|两组：|研究一：)/, '<span class="tag">$1</span>');
 // ---- saved edits: those baked into the file, then newer ones from this browser ----
 const KEY = "talknotes-edits:" + location.pathname;
 let edits = {};
@@ -483,9 +513,6 @@ let html = `<header>
   </div>
 </header>`;
 
-// optional opening section (spoken intro), shown before the papers
-if (DATA.intro) html += `<section><h2>${bi(DATA.intro.h)}</h2>${list(DATA.intro.lines)}</section>`;
-
 // one paper-style section; extH / askH optionally rename the two dropdowns
 const card = p => {
   const asks = (p.ask || []).map(([q,a]) => `<div class="qa">${bi(q,"q")}${bi(a,"a")}</div>`).join("");
@@ -497,6 +524,9 @@ const card = p => {
     ${p.ask ? fold(p.askH || ["If asked", "如果导师问到"], asks) : ""}
   </section>`;
 };
+// optional opening section (spoken intro), then optional sections before the papers
+if (DATA.intro) html += `<section><h2>${bi(DATA.intro.h)}</h2>${list(DATA.intro.lines)}</section>`;
+for (const p of (DATA.before || [])) html += card(p);
 for (const p of DATA.papers) html += card(p);
 html += `<section><h2>${bi(DATA.overall.h)}</h2>${list(DATA.overall.lines)}</section>`;
 // optional extra sections (same layout as a paper), shown after Overall
