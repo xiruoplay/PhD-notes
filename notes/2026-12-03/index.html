@@ -67,20 +67,6 @@
   .qa .a{padding-left:22px;position:relative}
   .qa .a::before{content:"→";position:absolute;left:4px;color:var(--muted)}
   .questions li > .bi::before{content:"?";font-weight:700;color:var(--accent)}
-
-  /* side by side: English left, 中文 right (no hover needed) */
-  main{max-width:1280px}
-  .bi{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px}
-  .bi > span{grid-area:auto}
-  .bi .zh{opacity:1;pointer-events:auto;color:var(--zh)}
-  .bi .zh[contenteditable]{cursor:text}
-  .bi:hover .en{opacity:1}
-  .bi.editing > .zh{font-size:inherit;border-top:0;margin-top:0;padding-top:0}
-  li .bi .zh,.qa .bi .zh{border-left:1px solid var(--line);padding-left:14px}
-  @media (max-width:760px){
-    .bi{grid-template-columns:1fr}
-    li .bi .zh,.qa .bi .zh{border-left:0;padding-left:0}
-  }
 </style>
 </head>
 <body>
@@ -350,7 +336,7 @@ let html = `<header>
     <button id="download">Download copy</button>
     <button id="reset">Reset edits</button>
     <span id="status"></span>
-    <span>Left = English, right = 中文 · Click to edit · Select text to highlight · Orange bullet = edited (↺ to reset)</span>
+    <span>Hover = Chinese · Click to edit · Select text to highlight · Orange bullet = edited (↺ to reset)</span>
   </div>
 </header>`;
 
