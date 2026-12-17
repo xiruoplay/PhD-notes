@@ -7,6 +7,7 @@ Talk notes for each supervision meeting, one page per session, published with Gi
 ```
 index.html                 list of all sessions (the home page)
 notes/2026-12-03/index.html  notes for one session
+notes/2026-12-17/slides/   slide deck for that session (photos in img/)
 notes/_template.html       blank page to copy for a new session
 ```
 
@@ -18,6 +19,7 @@ notes/_template.html       blank page to copy for a new session
    For extra sections before the papers or after "Overall" (same layout as a paper),
    add `before: [ {...} ]` or `after: [ {...} ]`;
    `extH` / `askH` rename the two dropdowns.
+   If the session has a slide deck in `slides/`, add `slides: "slides/"` to show a ▶ Slides link.
 3. Add a link at the top of the list in `index.html`.
 4. Commit and push. The site updates in a minute or two.
 
@@ -26,3 +28,10 @@ notes/_template.html       blank page to copy for a new session
 Clicking a line to edit it, or highlighting text, saves the change only in that browser.
 To keep the edits in the repository, use **Download copy**, then replace the session's
 `index.html` with the downloaded file and commit it.
+
+## Slides
+
+Open a session's `slides/` page to present it. Keys: ← → to move, **F** full screen,
+**N** speaker notes (English + 中文) at the bottom, **P** a separate presenter window
+that stays in sync, so you can share only the slides window and read the notes in the other.
+Click a photo to see it full size. Printing the page (to PDF) gives one slide per page.

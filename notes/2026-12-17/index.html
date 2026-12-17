@@ -479,7 +479,8 @@ const DATA = {
         ]
       ]
     }
-  ]
+  ],
+  "slides": "slides/"
 };
 
 const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
@@ -517,6 +518,7 @@ let html = `<header>
   <div class="meta">${bi(DATA.meta)}</div>
   <div class="toolbar">
     <a href="../../" style="color:var(--accent);text-decoration:none">← All sessions</a>
+    ${DATA.slides ? `<a href="${DATA.slides}" style="color:var(--accent);text-decoration:none;font-weight:600">▶ Slides</a>` : ''}
     <button id="toggleAll">Collapse all</button>
     <button id="download">Download copy</button>
     <button id="reset">Reset edits</button>
